@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Pancake Network</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Pancake Network</h1>
+        <p>ServerAccess Authentication</p>
+    </header>
+
+    <main>
+
+        <h2>Dashboard Login</h2>
+
+        <form id="login-form">
+
+            <label for="password">Dashboard Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+            <p id="login-message"></p>
+
+        </form>
+
+    </main>
+
+    <script>
+        const form = document.querySelector("#login-form");
+        const message = document.querySelector("#login-message");
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const password = document.querySelector("#password").value;
+
+            message.textContent = "Authenticating...";
+
+            try {
+
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    message.textContent = data.error;
+                    return;
+                }
+
+                window.location.href = "/";
+
+            } catch (error) {
+
+                message.textContent = "Unable to connect to server.";
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>
