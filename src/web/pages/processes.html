@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Process Manager | ServerAccess</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/main.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Process Manager</h1>
+        <p>Procore</p>
+    </header>
+
+    <main>
+
+        <h2>Registered Processes</h2>
+
+        <section id="process-list">
+            <p>Loading registered processes...</p>
+        </section>
+
+        <template id="process-card-template">
+
+            <article class="process-card">
+
+                <div class="process-header">
+
+                    <div>
+                        <h3 class="process-name">Process Name</h3>
+                        <p class="process-id">Process ID</p>
+                    </div>
+
+                    <span class="process-status">STOPPED</span>
+
+                </div>
+
+                <p class="process-description">
+                    Process description
+                </p>
+
+                <div class="process-controls">
+
+                    <button type="button" data-action="start">
+                        Start
+                    </button>
+
+                    <button type="button" data-action="stop">
+                        Stop
+                    </button>
+
+                    <button type="button" data-action="console">
+                        View Console
+                    </button>
+
+                </div>
+
+            </article>
+
+        </template>
+        <div id="console-modal" class="console-modal">
+
+    <div class="console-window">
+
+        <div class="console-header">
+            <div>
+                <h3 id="console-title">Process Console</h3>
+                <p id="console-process-id">Waiting for process...</p>
+            </div>
+
+            <button type="button" id="close-console">
+                ×
+            </button>
+        </div>
+
+        <div id="console-output" class="console-output">
+            <p>Welcome to Pancake Network Console.</p>
+            <p>Waiting for process output...</p>
+        </div>
+
+        <form id="console-form">
+            <span>root@pancake:~$</span>
+
+            <input
+                type="text"
+                id="console-input"
+                placeholder="Enter command..."
+                autocomplete="off"
+            >
+
+            <button type="submit">Send</button>
+        </form>
+
+    </div>
+
+</div>
+        <a href="../index.html">Back to Dashboard</a>
+
+    </main>
+
+</body>
+</html>
