@@ -1,0 +1,1006 @@
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> Enter Server Name:
+> What kind of server do you want to create?
+1. Java
+2. Bedrock
+> What type of server do you want to use?
+1. Official Minecraft Java
+2. PaperMC
+> Pick a PaperMC type:
+1. Paper
+2. Purpur
+3. Folia
+> Minecraft version:
+> Download Purpur 1.21.11? (y/n)
+> Creating BOB...
+Checking Purpur for 1.21.11...
+Downloading Purpur build 2568...
+Purpur downloaded successfully.
+Location: MinecraftJavaServers/BOB/purpur.jar
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> What server are you running?
+> Created MinecraftJavaServers/BOB/eula.txt with eula=false. Review and accept the Minecraft EULA before running.
+Contents of MinecraftJavaServers/BOB/eula.txt:
+eula=false
+
+The Minecraft EULA has not been accepted. Set eula=true in eula.txt after reviewing the EULA.
+Starting Java server: purpur.jar
+Downloading mojang_1.21.11.jar
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> What server are you running?
+> Contents of MinecraftJavaServers/BOB/eula.txt:
+eula=True
+Starting Java server: purpur.jar
+Downloading mojang_1.21.11.jar
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> What server are you running?
+> No server named 'BBOB' was found.
+Multiple servers with that name were found.
+1. Java
+2. Bedrock
+> Invalid option. Run cancelled.
+Traceback (most recent call last):
+  File "/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/main.py", line 488, in <module>
+    if server_path not in existing_servers:
+       ^^^^^^^^^^^
+NameError: name 'server_path' is not defined. Did you mean: 'server_paths'?
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> What server are you running?
+> Contents of MinecraftJavaServers/BOB/eula.txt:
+eula=true
+Starting Java server: purpur.jar
+Downloading mojang_1.21.11.jar
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:119)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at io.papermc.paperclip.Main.main(Main.java:26)
+Caused by: java.lang.IllegalStateException: Hash check failed for downloaded file mojang_1.21.11.jar
+	at io.papermc.paperclip.DownloadContext.download(DownloadContext.java:66)
+	at io.papermc.paperclip.Paperclip.setupClasspath(Paperclip.java:63)
+	at io.papermc.paperclip.Paperclip.main(Paperclip.java:28)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	... 2 more
+java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:119)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at io.papermc.paperclip.Main.main(Main.java:26)
+Caused by: java.lang.IllegalStateException: Hash check failed for downloaded file mojang_1.21.11.jar
+	at io.papermc.paperclip.DownloadContext.download(DownloadContext.java:66)
+	at io.papermc.paperclip.Paperclip.setupClasspath(Paperclip.java:63)
+	at io.papermc.paperclip.Paperclip.main(Paperclip.java:28)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	... 2 more
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> BOB
+Contents of MinecraftJavaServers/BOB/eula.txt:
+eula=true
+Starting Java server: purpur.jar
+Downloading mojang_1.21.11.jar
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 2
+Choice selected: Delete Server
+Please state your server's name in order to delete it.
+> BOB
+Please say your server's name again to confirm deletion: BOB
+> BOB
+Server 'BOB' deleted successfully.
+1
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> Enter Server Name:
+> Attempt
+What kind of server do you want to create?
+1. Java
+2. Bedrock
+> 1
+What type of server do you want to use?
+1. Official Minecraft Java
+2. PaperMC
+> 1
+Minecraft version:
+> 1.21.11
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 1
+Enter Server Name:
+> Attempt2
+What kind of server do you want to create?
+1. Java
+2. Bedrock
+> 1
+What type of server do you want to use?
+1. Official Minecraft Java
+2. PaperMC
+> 2
+Pick a PaperMC type:
+1. Paper
+2. Purpur
+3. Folia
+> 2
+Minecraft version:
+> 26.3
+Download Purpur 26.3? (y/n)
+> y
+Creating Attempt2...
+Checking Purpur for 26.3...
+Downloading Purpur build 2655...
+Purpur downloaded successfully.
+Location: MinecraftJavaServers/Attempt2/purpur.jar
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:119)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at io.papermc.paperclip.Main.main(Main.java:26)
+Caused by: java.lang.IllegalStateException: Hash check failed for downloaded file mojang_1.21.11.jar
+	at io.papermc.paperclip.DownloadContext.download(DownloadContext.java:66)
+	at io.papermc.paperclip.Paperclip.setupClasspath(Paperclip.java:63)
+	at io.papermc.paperclip.Paperclip.main(Paperclip.java:28)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	... 2 more
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> Attempt
+Created MinecraftJavaServers/Attempt/eula.txt with eula=false. Review and accept the Minecraft EULA before running.
+Contents of MinecraftJavaServers/Attempt/eula.txt:
+eula=false
+
+The Minecraft EULA has not been accepted. Set eula=true in eula.txt after reviewing the EULA.
+No runnable Java server jar was found in 'MinecraftJavaServers/Attempt'.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> AAttempt2
+No server named 'AAttempt2' was found.
+Multiple servers with that name were found.
+1. Java
+2. Bedrock
+> ^[[A1
+Invalid option. Run cancelled.
+Traceback (most recent call last):
+  File [35m"/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/main.py"[0m, line [35m488[0m, in [35m<module>[0m
+    if [1;31mserver_path[0m not in existing_servers:
+       [1;31m^^^^^^^^^^^[0m
+[1;35mNameError[0m: [35mname 'server_path' is not defined. Did you mean: 'server_paths'?[0m
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> Attempt2
+Contents of MinecraftJavaServers/Attempt2/eula.txt:
+eula.txt=true
+The Minecraft EULA has not been accepted. Set eula=true in eula.txt after reviewing the EULA.
+Starting Java server: purpur.jar
+Downloading mojang_26.3.jar
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+[?u[?2026$p[?2027$p[?2048$p[c[23:45:57 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2 (aarch64)
+[23:45:57 INFO]: [bootstrap] Loading Purpur 26.3-2655-HEAD@5b4c7f0 (2026-10-28T19:57:11Z) for Minecraft 26.3
+[23:45:57 INFO]: [PluginInitializerManager] Initializing plugins...
+[23:45:57 INFO]: [PluginInitializerManager] Initialized 0 plugins
+[33;1m[23:45:58 WARN]: [oshi.software.os.mac.MacOperatingSystem] Unable to parse version 27.2 to a codename.
+[m[23:46:00 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[23:46:00 INFO]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> ^[[?6c4
+Invalid option.
+4
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> What server are you running?
+> Attempt2
+Contents of MinecraftJavaServers/Attempt2/eula.txt:
+eula.txt=true
+The Minecraft EULA has not been accepted. Set eula=true in eula.txt after reviewing the EULA.
+Starting Java server: purpur.jar
+Starting org.bukkit.craftbukkit.Main
+[?u[?2026$p[?2027$p[?2048$p[c[23:46:52 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2 (aarch64)
+[23:46:52 INFO]: [bootstrap] Loading Purpur 26.3-2655-HEAD@5b4c7f0 (2026-10-28T19:57:11Z) for Minecraft 26.3
+[23:46:52 INFO]: [PluginInitializerManager] Initializing plugins...
+[23:46:52 INFO]: [PluginInitializerManager] Initialized 0 plugins
+[33;1m[23:46:52 WARN]: [oshi.software.os.mac.MacOperatingSystem] Unable to parse version 27.2 to a codename.
+[m[23:46:54 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[23:46:54 INFO]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> ^[[?6c4
+Invalid option.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> Attempt2
+Contents of MinecraftJavaServers/Attempt2/eula.txt:
+eula=true
+Starting Java server: purpur.jar
+Starting org.bukkit.craftbukkit.Main
+[?u[?2026$p[?2027$p[?2048$p[c[23:47:19 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2 (aarch64)
+[23:47:19 INFO]: [bootstrap] Loading Purpur 26.3-2655-HEAD@5b4c7f0 (2026-10-28T19:57:11Z) for Minecraft 26.3
+[23:47:19 INFO]: [PluginInitializerManager] Initializing plugins...
+[23:47:19 INFO]: [PluginInitializerManager] Initialized 0 plugins
+[33;1m[23:47:19 WARN]: [oshi.software.os.mac.MacOperatingSystem] Unable to parse version 27.2 to a codename.
+[m[23:47:21 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[23:47:21 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[23:47:21 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 327.1ms
+[23:47:22 INFO]: Found new data pack paper, loading it automatically
+[23:47:22 INFO]: No existing world data, creating new world
+[23:47:22 INFO]: Loaded 1866 advancements
+[23:47:25 INFO]: Starting minecraft server version 26.3
+[23:47:25 INFO]: Loading properties
+[23:47:25 INFO]: This server is running Purpur version 26.3-2655-HEAD@5b4c7f0 (2026-10-28T19:57:11Z) (Implementing API version 26.3.build.2655-stable)
+[23:47:25 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[23:47:25 INFO]: Server Ping Player Sample Count: 12
+[23:47:25 INFO]: Using 4 threads for Netty based IO
+[23:47:25 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[?1h=[?2004h> [K[23:47:26 INFO]: Default game type: SURVIVAL
+> [K[23:47:26 INFO]: Generating keypair
+> [K[23:47:26 INFO]: Starting Minecraft server on *:25565
+> [K[23:47:26 INFO]: Paper: Using libdeflate (macOS ARM64 / Apple Silicon) compression from Velocity.
+> [K[23:47:26 INFO]: Paper: Using native (macOS ARM64 / Apple Silicon) cipher from Velocity.
+> [K[23:47:26 INFO]: Preparing level "world"
+> [K[23:47:27 INFO]: Selecting spawn point for level 'minecraft:overworld'...
+> [K[23:47:29 INFO]: Selecting spawn point for level 'minecraft:the_nether'...
+> [K[23:47:29 INFO]: Selecting spawn point for level 'minecraft:the_end'...
+> [K[23:47:29 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+> [K[23:47:29 INFO]: Preparing spawn area: 100%
+> [K[23:47:29 INFO]: Prepared spawn area in 2545 ms
+> [K[23:47:29 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+> [K[23:47:29 INFO]: Preparing spawn area: 100%
+> [K[23:47:29 INFO]: Prepared spawn area in 550 ms
+> [K[23:47:29 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+> [K[23:47:29 INFO]: Preparing spawn area: 100%
+> [K[23:47:29 INFO]: Prepared spawn area in 162 ms
+> [K[23:47:29 INFO]: Done preparing level "world" (2.892s)
+> [K[23:47:29 INFO]: [spark] Starting background profiler...
+> [K[23:47:33 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> [K[23:47:34 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> [K[23:47:34 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> [K[23:47:34 INFO]: Running delayed init tasks
+> [K[23:47:34 INFO]: Done (15.427s)! For help, type "help"
+> [K[23:47:34 INFO]: *************************************************************************************
+> [K[23:47:34 INFO]: This is the first time you're starting this server.
+> [K[23:47:34 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+> [K[23:47:34 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+> [K[23:47:34 INFO]: *************************************************************************************
+> [K[23:49:02 INFO]: UUID of player Flapperjacks1 is cf18a0bc-2957-4a55-9b5f-bef256294923
+> [K[23:49:02 INFO]: Disconnecting Flapperjacks1 (/192.168.0.192:54576): You are not whitelisted on this server!
+> [K[23:49:02 INFO]: Flapperjacks1 (/192.168.0.192:54576) lost connection: You are not whitelisted on this server!
+> [31m[[0m[31m?[0m[31m6[0m[31mc[0m[31ms[0m[31mt[0m[31mo[0m[31mp[0m
+[?1l>[?1000l[?1002l[?1003l[?1005l[?1006l[?1015l[?1016l[?2004l[?1h=[?2004h> [K[23:49:09 INFO]: System chat: [38;2;255;85;85mUnknown or incomplete command. See below for error
+[38;2;170;170;170m[4m[38;2;255;85;85m[?6cstop[0m[3m[38;2;255;85;85m<--[HERE][0m
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [K[23:49:45 INFO]: [STDOUT] [org.spigotmc.RestartCommand] Startup script './start.sh' does not exist! Stopping server.
+> [K[23:49:45 INFO]: Stopping server
+> [K[23:49:45 INFO]: Saving players
+> [K[23:49:45 INFO]: Saving worlds
+> [K[23:49:45 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> [K[23:49:45 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.01s
+> [K[23:49:45 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+> [K[23:49:45 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> [K[23:49:45 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.01s
+> [K[23:49:45 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+> [K[23:49:45 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> [K[23:49:45 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+> [K[23:49:45 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+> [K[23:49:46 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.02s
+> [K[23:49:46 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+> [K[23:49:46 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+> [K[23:49:46 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> [K[23:49:46 INFO]: All RegionFile I/O tasks to complete
+> [K[23:49:46 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> [K[23:49:46 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 1
+Enter Server Name:
+> DAD'
+What kind of server do you want to create?
+1. Java
+2. Bedrock
+> 1
+What type of server do you want to use?
+1. Official Minecraft Java
+2. PaperMC
+> 2
+Pick a PaperMC type:
+1. Paper
+2. Purpur
+3. Folia
+> 2
+Minecraft version:
+> 26.2
+Download Purpur 26.2? (y/n)
+> y
+Creating DAD'...
+Checking Purpur for 26.2...
+Downloading Purpur build 2633...
+Purpur downloaded successfully.
+Location: MinecraftJavaServers/DAD'/purpur.jar
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> DAD'
+Created MinecraftJavaServers/DAD'/eula.txt with eula=false. Review and accept the Minecraft EULA before running.
+Contents of MinecraftJavaServers/DAD'/eula.txt:
+eula=false
+
+The Minecraft EULA has not been accepted. Set eula=true in eula.txt after reviewing the EULA.
+Starting Java server: purpur.jar
+Downloading mojang_26.2.jar
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+[23:54:04 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2 (aarch64)
+[23:54:04 INFO]: [bootstrap] Loading Purpur 26.2-2633-HEAD@3f5d9c0 (2026-09-12T02:46:11Z) for Minecraft 26.2
+[23:54:04 INFO]: [PluginInitializerManager] Initializing plugins...
+[23:54:04 INFO]: [PluginInitializerManager] Initialized 0 plugins
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/MinecraftJavaServers/DAD'/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[33;1m[23:54:04 WARN]: [oshi.software.os.mac.MacOperatingSystem] Unable to parse version 27.2 to a codename.
+[m[23:54:06 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[23:54:06 INFO]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> DAD'
+Contents of MinecraftJavaServers/DAD'/eula.txt:
+eula=true
+
+Starting Java server: purpur.jar
+Starting org.bukkit.craftbukkit.Main
+[23:54:58 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2 (aarch64)
+[23:54:58 INFO]: [bootstrap] Loading Purpur 26.2-2633-HEAD@3f5d9c0 (2026-09-12T02:46:11Z) for Minecraft 26.2
+[23:54:58 INFO]: [PluginInitializerManager] Initializing plugins...
+[23:54:58 INFO]: [PluginInitializerManager] Initialized 0 plugins
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/MinecraftJavaServers/DAD'/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[33;1m[23:54:59 WARN]: [oshi.software.os.mac.MacOperatingSystem] Unable to parse version 27.2 to a codename.
+[m[23:55:00 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[23:55:00 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[23:55:01 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 282.8ms
+[23:55:01 INFO]: Found new data pack paper, loading it automatically
+[23:55:01 INFO]: No existing world data, creating new world
+[23:55:01 INFO]: Loaded 1585 recipes
+[23:55:01 INFO]: Loaded 1688 advancements
+[23:55:03 INFO]: Starting minecraft server version 26.2
+[23:55:03 INFO]: Loading properties
+[23:55:03 INFO]: This server is running Purpur version 26.2-2633-HEAD@3f5d9c0 (2026-09-12T02:46:11Z) (Implementing API version 26.2.build.2633-stable)
+[23:55:03 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[23:55:03 INFO]: Server Ping Player Sample Count: 12
+[23:55:03 INFO]: Using 4 threads for Netty based IO
+[23:55:04 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[23:55:04 INFO]: Default game type: SURVIVAL
+[23:55:04 INFO]: Generating keypair
+[23:55:04 INFO]: Starting Minecraft server on *:25565
+[?1h=[?2004h> [K[23:55:04 INFO]: Paper: Using libdeflate (macOS ARM64 / Apple Silicon) compression from Velocity.
+> [K[23:55:04 INFO]: Paper: Using native (macOS ARM64 / Apple Silicon) cipher from Velocity.
+> [K[23:55:04 INFO]: Preparing level "world"
+> [K[23:55:05 INFO]: Selecting spawn point for level 'minecraft:overworld'...
+> [K[23:55:08 INFO]: Selecting spawn point for level 'minecraft:the_nether'...
+> [K[23:55:08 INFO]: Selecting spawn point for level 'minecraft:the_end'...
+> [K[23:55:09 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+> [K[23:55:09 INFO]: Preparing spawn area: 100%
+> [K[23:55:09 INFO]: Prepared spawn area in 4070 ms
+> [K[23:55:09 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+> [K[23:55:09 INFO]: Preparing spawn area: 100%
+> [K[23:55:09 INFO]: Prepared spawn area in 650 ms
+> [K[23:55:09 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+> [K[23:55:09 INFO]: Preparing spawn area: 100%
+> [K[23:55:09 INFO]: Prepared spawn area in 174 ms
+> [K[23:55:09 INFO]: Done preparing level "world" (4.375s)
+> [K[23:55:09 INFO]: [spark] Starting background profiler...
+> [K[23:55:12 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> [K[23:55:12 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> [K[23:55:12 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> [K[23:55:12 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> [K[23:55:12 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> [K[23:55:12 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> [K[23:55:12 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> [K[23:55:12 INFO]: Running delayed init tasks
+> [K[23:55:12 INFO]: Done (14.203s)! For help, type "help"
+> [K[23:55:12 INFO]: *************************************************************************************
+> [K[23:55:12 INFO]: This is the first time you're starting this server.
+> [K[23:55:12 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+> [K[23:55:12 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+> [K[23:55:12 INFO]: *************************************************************************************
+> w[31mwh[0m[K[31mi[0m[31mt[0m[31me[0m[31ml[0m[31mi[0m[31ms[0m[8Dwhitelist[K[31m [0m[31mo[0m[31mf[0m off[K
+[?1l>[?1000l[?2004l[?1h=[?2004h> [K[23:55:33 INFO]: [38;2;255;85;85mWhitelist is already turned off[0m
+> [K[23:56:27 INFO]: UUID of player Flapperjacks1 is cf18a0bc-2957-4a55-9b5f-bef256294923
+> [K[23:56:31 INFO]: [38;2;255;255;85mFlapperjacks1 joined the game[0m
+> [K[23:56:31 INFO]: Flapperjacks1[/192.168.0.192:50583] logged in with entity id 55 at ([minecraft:overworld]6.5, 99.0, -1.5)
+> [K[23:56:49 INFO]: Flapperjacks1 lost connection: Disconnected
+> [K[23:56:49 INFO]: [38;2;255;255;85mFlapperjacks1 left the game[0m
+> [31mr[0m[31me[0m[31ms[0m[31mt[0m[31ma[0m[31mr[0m[6Drestart[K
+[?1l>[?1000l[?2004l[?1h=[?2004h> [K[23:57:12 INFO]: [STDOUT] [org.spigotmc.RestartCommand] Startup script './start.sh' does not exist! Stopping server.
+> [K[23:57:12 INFO]: Stopping server
+> [K[23:57:12 INFO]: Saving players
+> [K[23:57:12 INFO]: Saving worlds
+> [K[23:57:12 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> [K[23:57:12 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.05s
+> [K[23:57:12 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+> [K[23:57:12 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> [K[23:57:12 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.02s
+> [K[23:57:12 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+> [K[23:57:12 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> [K[23:57:12 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.02s
+> [K[23:57:12 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+> [K[23:57:12 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+> [K[23:57:12 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> [K[23:57:12 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> [K[23:57:12 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> [K[23:57:12 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> [K[23:57:12 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> [K[23:57:12 INFO]: All RegionFile I/O tasks to complete
+> [K[23:57:12 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> [K[23:57:12 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 1
+Enter Server Name:
+> tubbi
+What kind of server do you want to create?
+1. Java
+2. Bedrock
+> 1
+What type of server do you want to use?
+1. Official Minecraft Java
+2. PaperMC
+> 2
+Pick a PaperMC type:
+1. Paper
+2. Purpur
+3. Folia
+> 2
+Minecraft version:
+> 26.2
+Download Purpur 26.2? (y/n)
+> y
+Creating tubbi...
+Checking Purpur for 26.2...
+Downloading Purpur build 2633...
+Purpur downloaded successfully.
+Location: MinecraftJavaServers/tubbi/purpur.jar
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 3
+Choice selected: Edit Server
+Please state your server's name in order to edit it.
+> tubbi
+What would you like to edit?
+1. Rename Server
+2. Edit server properties.
+> 2
+This option is not available yet.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> tubbi
+Contents of MinecraftJavaServers/tubbi/eula.txt:
+eula=true
+Starting Java server: purpur.jar
+Downloading mojang_26.2.jar
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+[12:25:19 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2 (aarch64)
+[12:25:19 INFO]: [bootstrap] Loading Purpur 26.2-2633-HEAD@3f5d9c0 (2026-09-12T02:46:11Z) for Minecraft 26.2
+[12:25:19 INFO]: [PluginInitializerManager] Initializing plugins...
+[12:25:19 INFO]: [PluginInitializerManager] Initialized 0 plugins
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/MinecraftJavaServers/tubbi/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[33;1m[12:25:19 WARN]: [oshi.software.os.mac.MacOperatingSystem] Unable to parse version 27.2 to a codename.
+[m[12:25:21 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[12:25:21 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[12:25:21 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 321.5ms
+[12:25:21 INFO]: Found new data pack paper, loading it automatically
+[12:25:22 INFO]: No existing world data, creating new world
+[12:25:22 INFO]: Loaded 1585 recipes
+[12:25:22 INFO]: Loaded 1688 advancements
+[12:25:24 INFO]: Starting minecraft server version 26.2
+[12:25:24 INFO]: Loading properties
+[12:25:24 INFO]: This server is running Purpur version 26.2-2633-HEAD@3f5d9c0 (2026-09-12T02:46:11Z) (Implementing API version 26.2.build.2633-stable)
+[12:25:24 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[12:25:24 INFO]: Server Ping Player Sample Count: 12
+[12:25:24 INFO]: Using 4 threads for Netty based IO
+[12:25:24 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[12:25:24 INFO]: Default game type: SURVIVAL
+[12:25:24 INFO]: Generating keypair
+[?1h=[?2004h> [K[12:25:24 INFO]: Starting Minecraft server on *:25565
+> [K[12:25:24 INFO]: Paper: Using libdeflate (macOS ARM64 / Apple Silicon) compression from Velocity.
+> [K[12:25:24 INFO]: Paper: Using native (macOS ARM64 / Apple Silicon) cipher from Velocity.
+> [K[12:25:25 INFO]: Preparing level "world"
+> [K[12:25:25 INFO]: Selecting spawn point for level 'minecraft:overworld'...
+> [K[12:25:29 INFO]: Selecting spawn point for level 'minecraft:the_nether'...
+> [K[12:25:30 INFO]: Selecting spawn point for level 'minecraft:the_end'...
+> [K[12:25:30 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+> [K[12:25:30 INFO]: Preparing spawn area: 100%
+> [K[12:25:30 INFO]: Prepared spawn area in 5333 ms
+> [K[12:25:30 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+> [K[12:25:30 INFO]: Preparing spawn area: 100%
+> [K[12:25:30 INFO]: Prepared spawn area in 781 ms
+> [K[12:25:30 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+> [K[12:25:30 INFO]: Preparing spawn area: 100%
+> [K[12:25:30 INFO]: Prepared spawn area in 212 ms
+> [K[12:25:30 INFO]: Done preparing level "world" (5.681s)
+> [K[12:25:30 INFO]: [spark] Starting background profiler...
+> [K[12:25:34 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> [K[12:25:34 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> [K[12:25:34 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> [K[12:25:34 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> [K[12:25:34 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> [K[12:25:34 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> [K[12:25:34 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> [K[12:25:34 INFO]: Running delayed init tasks
+> [K[12:25:34 INFO]: Done (15.610s)! For help, type "help"
+> [K[12:25:34 INFO]: *************************************************************************************
+> [K[12:25:34 INFO]: This is the first time you're starting this server.
+> [K[12:25:34 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+> [K[12:25:34 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+> [K[12:25:34 INFO]: *************************************************************************************
+> [K[12:26:07 INFO]: UUID of player Flapperjacks1 is cf18a0bc-2957-4a55-9b5f-bef256294923
+> [K[12:26:12 INFO]: [38;2;255;255;85mFlapperjacks1 joined the game[0m
+> [K[12:26:12 INFO]: Flapperjacks1[/192.168.0.192:62888] logged in with entity id 11 at ([minecraft:overworld]10.5, 69.0, 2.5)
+> [K[12:29:17 INFO]: Flapperjacks1 was blown up by Creeper
+> [K[12:30:25 INFO]: Flapperjacks1 fell from a high place
+> [K[12:30:35 INFO]: Flapperjacks1 fell from a high place
+> [K[12:30:47 INFO]: Flapperjacks1 has made the advancement [38;2;85;255;85m[Stone Age][0m
+> [K[12:31:00 INFO]: Flapperjacks1 fell from a high place
+> [K[12:31:17 INFO]: Flapperjacks1 tried to swim in lava
+> [K[12:31:28 INFO]: Flapperjacks1 fell from a high place
+> [K[12:31:48 INFO]: Flapperjacks1 tried to swim in lava
+> [K[12:31:59 INFO]: Flapperjacks1 fell from a high place
+> [K[12:32:15 INFO]: Flapperjacks1 fell from a high place
+> [K[12:32:37 INFO]: Flapperjacks1 tried to swim in lava
+> [K[12:39:41 INFO]: Flapperjacks1 lost connection: Disconnected
+> [K[12:39:41 INFO]: [38;2;255;255;85mFlapperjacks1 left the game[0m
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 1
+Enter Server Name:
+> BOB
+What kind of server do you want to create?
+1. Java
+2. Bedrock
+> 1
+What type of server do you want to use?
+1. Official Minecraft Java
+2. PaperMC
+> 2
+Pick a PaperMC type:
+1. Paper
+2. Purpur
+3. Folia
+> 2
+Minecraft version:
+> 26.2
+Download Purpur 26.2? (y/n)
+> y
+Creating BOB...
+Checking Purpur for 26.2...
+Downloading Purpur build 2633...
+Purpur downloaded successfully.
+Location: MinecraftJavaServers/BOB/purpur.jar
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> BOB
+Created MinecraftJavaServers/BOB/eula.txt with eula=false. Review and accept the Minecraft EULA before running.
+Contents of MinecraftJavaServers/BOB/eula.txt:
+eula=false
+
+The Minecraft EULA has not been accepted. Set eula=true in eula.txt after reviewing the EULA.
+Starting Java server: purpur.jar
+Downloading mojang_26.2.jar
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+[20:00:50 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2 (aarch64)
+[20:00:50 INFO]: [bootstrap] Loading Purpur 26.2-2633-HEAD@3f5d9c0 (2026-09-12T02:46:11Z) for Minecraft 26.2
+[20:00:50 INFO]: [PluginInitializerManager] Initializing plugins...
+[20:00:50 INFO]: [PluginInitializerManager] Initialized 0 plugins
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/MinecraftJavaServers/BOB/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[33;1m[20:00:51 WARN]: [oshi.software.os.mac.MacOperatingSystem] Unable to parse version 27.2 to a codename.
+[m[20:00:53 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[20:00:53 INFO]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> BOB
+Contents of MinecraftJavaServers/BOB/eula.txt:
+eula=true
+
+Starting Java server: purpur.jar
+Starting org.bukkit.craftbukkit.Main
+[20:01:03 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2 (aarch64)
+[20:01:03 INFO]: [bootstrap] Loading Purpur 26.2-2633-HEAD@3f5d9c0 (2026-09-12T02:46:11Z) for Minecraft 26.2
+[20:01:03 INFO]: [PluginInitializerManager] Initializing plugins...
+[20:01:03 INFO]: [PluginInitializerManager] Initialized 0 plugins
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/MinecraftJavaServers/BOB/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[33;1m[20:01:03 WARN]: [oshi.software.os.mac.MacOperatingSystem] Unable to parse version 27.2 to a codename.
+[m[20:01:05 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[20:01:05 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[20:01:05 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 400.0ms
+[20:01:05 INFO]: Found new data pack paper, loading it automatically
+[20:01:06 INFO]: No existing world data, creating new world
+[20:01:06 INFO]: Loaded 1585 recipes
+[20:01:06 INFO]: Loaded 1688 advancements
+[20:01:09 INFO]: Starting minecraft server version 26.2
+[20:01:09 INFO]: Loading properties
+[20:01:09 INFO]: This server is running Purpur version 26.2-2633-HEAD@3f5d9c0 (2026-09-12T02:46:11Z) (Implementing API version 26.2.build.2633-stable)
+[20:01:09 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[20:01:09 INFO]: Server Ping Player Sample Count: 12
+[20:01:09 INFO]: Using 4 threads for Netty based IO
+[20:01:09 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[20:01:10 INFO]: Default game type: SURVIVAL
+[20:01:10 INFO]: Generating keypair
+[20:01:10 INFO]: Starting Minecraft server on *:25565
+[?1h=[?2004h> [K[20:01:10 INFO]: Paper: Using libdeflate (macOS ARM64 / Apple Silicon) compression from Velocity.
+> [K[20:01:10 INFO]: Paper: Using native (macOS ARM64 / Apple Silicon) cipher from Velocity.
+> [K[20:01:10 INFO]: Preparing level "world"
+> [K[20:01:11 INFO]: Selecting spawn point for level 'minecraft:overworld'...
+> [K[20:01:14 INFO]: Selecting spawn point for level 'minecraft:the_nether'...
+> [K[20:01:15 INFO]: Selecting spawn point for level 'minecraft:the_end'...
+> [K[20:01:15 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+> [K[20:01:15 INFO]: Preparing spawn area: 100%
+> [K[20:01:15 INFO]: Prepared spawn area in 4496 ms
+> [K[20:01:15 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+> [K[20:01:15 INFO]: Preparing spawn area: 100%
+> [K[20:01:15 INFO]: Prepared spawn area in 754 ms
+> [K[20:01:15 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+> [K[20:01:15 INFO]: Preparing spawn area: 100%
+> [K[20:01:15 INFO]: Prepared spawn area in 206 ms
+> [K[20:01:15 INFO]: Done preparing level "world" (4.864s)
+> [K[20:01:15 INFO]: [spark] Starting background profiler...
+> [K[20:01:19 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> [K[20:01:19 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> [K[20:01:19 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> [K[20:01:19 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> [K[20:01:19 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> [K[20:01:19 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> [K[20:01:19 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> [K[20:01:19 INFO]: Running delayed init tasks
+> [K[20:01:19 INFO]: Done (16.929s)! For help, type "help"
+> [K[20:01:19 INFO]: *************************************************************************************
+> [K[20:01:19 INFO]: This is the first time you're starting this server.
+> [K[20:01:19 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+> [K[20:01:19 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+> [K[20:01:19 INFO]: *************************************************************************************
+> [K[20:01:19 INFO]: Stopping server
+> [K[20:01:19 INFO]: Saving players
+> [K[20:01:19 INFO]: Saving worlds
+> [K[20:01:19 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+> [K[20:01:19 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+> [K[20:01:19 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+> [K[20:01:19 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Saved 528 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.80s
+> [K[20:01:20 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+> [K[20:01:20 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+> [K[20:01:20 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Saved 528 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.19s
+> [K[20:01:20 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+> [K[20:01:20 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+> [K[20:01:20 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Saved 528 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.17s
+> [K[20:01:20 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+> [K[20:01:20 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+> [K[20:01:20 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+> [K[20:01:20 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+> [K[20:01:20 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+> [K[20:01:20 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+> [K[20:01:20 INFO]: Waiting for all RegionFile I/O tasks to complete...
+> [K[20:01:20 INFO]: All RegionFile I/O tasks to complete
+> [K[20:01:20 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+> [K[20:01:20 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> [3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 1
+Enter Server Name:
+> yepthisisaserver
+What kind of server do you want to create?
+1. Java
+2. Bedrock
+> 1
+What type of server do you want to use?
+1. Official Minecraft Java
+2. PaperMC
+> 2
+Pick a PaperMC type:
+1. Paper
+2. Purpur
+3. Folia
+> 2
+Minecraft version:
+> 1.21.11
+Download Purpur 1.21.11? (y/n)
+> y
+Creating yepthisisaserver...
+Checking Purpur for 1.21.11...
+Downloading Purpur build 2568...
+Purpur downloaded successfully.
+Location: MinecraftJavaServers/yepthisisaserver/purpur.jar
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> yepthisisaserber
+No server named 'yepthisisaserber' was found.
+4
+Multiple servers with that name were found.
+1. Java
+2. Bedrock
+> Invalid option. Run cancelled.
+4
+No server of that type was found. Run cancelled.
+Created MinecraftJavaServers/yepthisisaserver/eula.txt with eula=false. Review and accept the Minecraft EULA before running.
+Contents of MinecraftJavaServers/yepthisisaserver/eula.txt:
+eula=false
+
+The Minecraft EULA has not been accepted. Set eula=true in eula.txt after reviewing the EULA.
+Starting Java server: purpur.jar
+Downloading mojang_1.21.11.jar
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+[19:15:18 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2.1 (aarch64)
+[19:15:18 INFO]: [bootstrap] Loading Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11
+[19:15:19 INFO]: [PluginInitializerManager] Initializing plugins...
+[19:15:19 INFO]: [PluginInitializerManager] Initialized 0 plugins
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/MinecraftJavaServers/yepthisisaserver/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[19:15:20 INFO]: [ReobfServer] Remapping server...
+[19:15:24 INFO]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info.
+[19:15:25 INFO]: [ReobfServer] Done remapping server in 5171ms.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> What server are you running?
+> 4
+No server named '4' was found.
+Multiple servers with that name were found.
+1. Java
+2. Bedrock
+> 2
+No server of that type was found. Run cancelled.
+Traceback (most recent call last):
+  File [35m"/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/main.py"[0m, line [35m543[0m, in [35m<module>[0m
+    for candidate in sorted([31mserver_path.iterdir[0m[1;31m()[0m):
+                            [31m~~~~~~~~~~~~~~~~~~~[0m[1;31m^^[0m
+  File [35m"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py"[0m, line [35m836[0m, in [35miterdir[0m
+    with [31mos.scandir[0m[1;31m(root_dir)[0m as scandir_it:
+         [31m~~~~~~~~~~[0m[1;31m^^^^^^^^^^[0m
+[1;35mFileNotFoundError[0m: [35m[Errno 2] No such file or directory: 'MinecraftBedrockServers/4'[0m
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 
+Invalid option.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 4
+What server are you running?
+> yepthisisaserver
+Contents of MinecraftJavaServers/yepthisisaserver/eula.txt:
+eula=false
+
+The Minecraft EULA has not been accepted. Set eula=true in eula.txt after reviewing the EULA.
+Starting Java server: purpur.jar
+Starting org.bukkit.craftbukkit.Main
+[19:16:19 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.4.1+1-LTS; Eclipse Adoptium Temurin-25.0.4.1+1) on Mac OS X 27.2.1 (aarch64)
+[19:16:19 INFO]: [bootstrap] Loading Purpur 1.21.11-2568-HEAD@f57bd86 (2026-04-04T22:25:54Z) for Minecraft 1.21.11
+[19:16:20 INFO]: [PluginInitializerManager] Initializing plugins...
+[19:16:20 INFO]: [PluginInitializerManager] Initialized 0 plugins
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/Users/purnell/Documents/ServerAccess/MinecraftNodeHostingService/MinecraftJavaServers/yepthisisaserver/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[19:16:23 INFO]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info.
+[3J[H[2JServer Management
+1. Create Server
+2. Delete Server
+3. Edit Server
+4. Run server
+> 
