@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import sys
 import threading
@@ -6,10 +5,15 @@ import json
 import hashlib
 import secrets
 import getpass
+import urllib.request
+import urllib.error
 
 BASE_DIR = Path(__file__).resolve().parent
 SRC_DIR = BASE_DIR / "src"
 LOCAL_DATA = BASE_DIR / "local_data.json"
+
+CURRENT_VERSION = "0.1.7"
+UPDATE_URL = "https://raw.githubusercontent.com/flapperjacksofficial/procore/main/updatedata.json"
 
 
 def hash_password(password, salt=None):
@@ -60,6 +64,47 @@ def ask_password(name):
         return hash_password(password)
 
 
+def check_for_updates():
+
+    try:
+        request = urllib.request.Request(
+            UPDATE_URL,
+            headers={"User-Agent": "ProCore-Updater"}
+        )
+
+        with urllib.request.urlopen(request, timeout=5) as response:
+            update_data = json.loads(response.read().decode("utf-8"))
+
+        if update_data.get("product") != "ProCore":
+            print("Update check failed: Invalid product.")
+            return
+
+        latest_version = update_data.get("version")
+
+        if not latest_version:
+            print("Update check failed: Missing version.")
+            return
+
+        current = tuple(map(int, CURRENT_VERSION.split(".")))
+        latest = tuple(map(int, latest_version.split(".")))
+
+        if latest > current:
+            print()
+            print("A ProCore update is available!")
+            print(f"Current version: {CURRENT_VERSION}")
+            print(f"Latest version: {latest_version}")
+            print()
+
+        else:
+            print("ProCore is up to date.")
+
+    except (urllib.error.URLError, TimeoutError, OSError):
+        print("Update check skipped: No network connection.")
+
+    except (ValueError, json.JSONDecodeError):
+        print("Update check failed: Invalid update information.")
+
+
 def setup():
     if LOCAL_DATA.exists():
         try:
@@ -67,11 +112,24 @@ def setup():
                 data = json.load(file)
 
             if data.get("setup_complete") is True:
+
+                changed = False
+
                 if not data.get("session_secret"):
                     data["session_secret"] = secrets.token_hex(32)
+                    changed = True
 
-                    with open(LOCAL_DATA, "w") as file:
+                if "automatic_updates" not in data:
+                    data["automatic_updates"] = True
+                    changed = True
+
+                if changed:
+                    temporary_file = LOCAL_DATA.with_suffix(".tmp")
+
+                    with open(temporary_file, "w") as file:
                         json.dump(data, file, indent=4)
+
+                    temporary_file.replace(LOCAL_DATA)
 
                 return data
 
@@ -92,7 +150,8 @@ def setup():
         "setup_complete": True,
         "dashboard_password": dashboard_password,
         "command_line_password": command_password,
-        "session_secret": secrets.token_hex(32)
+        "session_secret": secrets.token_hex(32),
+        "automatic_updates": True
     }
 
     temporary_file = LOCAL_DATA.with_suffix(".tmp")
@@ -111,7 +170,13 @@ def setup():
 
 
 def main():
-    setup()
+    settings = setup()
+
+    if settings.get("automatic_updates", True):
+        print("Checking for ProCore updates...")
+        check_for_updates()
+    else:
+        print("Automatic updates are disabled.")
 
     sys.path.insert(0, str(SRC_DIR))
 

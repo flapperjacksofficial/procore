@@ -333,6 +333,94 @@ def process_menu(connection):
 
         process_details_menu(connection, selected_process)
 
+def settings_menu(connection):
+
+    while True:
+
+        updates = local_settings.updates_enabled()
+
+        screen = (
+            "================================\r\n"
+            "          PROCORE SETTINGS\r\n"
+            "================================\r\n"
+            "[1] Change Dashboard Password\r\n"
+            "[2] Change Command Line Password\r\n"
+            f"[3] Automatic Updates: {'ON' if updates else 'OFF'}\r\n"
+            "[0] Back\r\n"
+            "================================\r\n"
+        )
+
+        show_screen(connection, screen)
+
+        choice = get_input(connection, "\r\nSettings> ")
+
+        if choice == "0":
+            return
+
+        elif choice in ("1", "2"):
+
+            setting_name = (
+                "dashboard_password"
+                if choice == "1"
+                else "command_line_password"
+            )
+
+            current_password = get_input(
+                connection,
+                "Current password: "
+            )
+
+            if not local_settings.verify_password(
+                current_password,
+                setting_name
+            ):
+                connection.sendall(
+                    b"\r\nIncorrect password.\r\n"
+                )
+                time.sleep(2)
+                continue
+
+            new_password = get_input(
+                connection,
+                "New password: "
+            )
+
+            confirmation = get_input(
+                connection,
+                "Confirm new password: "
+            )
+
+            if not new_password:
+                result = "Password cannot be empty."
+
+            elif new_password != confirmation:
+                result = "Passwords do not match."
+
+            else:
+                local_settings.change_password(
+                    setting_name,
+                    new_password
+                )
+                result = "Password successfully changed."
+
+        elif choice == "3":
+
+            local_settings.set_updates_enabled(not updates)
+
+            result = (
+                "Automatic updates enabled."
+                if not updates
+                else "Automatic updates disabled."
+            )
+
+        else:
+            result = "Invalid selection."
+
+        connection.sendall(
+            f"\r\n{result}\r\n".encode("utf-8")
+        )
+
+        time.sleep(2)
 
 # ==================================
 # MAIN MENU
@@ -343,7 +431,7 @@ def get_main_menu():
     return (
         "\r\n"
         "================================\r\n"
-        "         PANCAKE NETWORK\r\n"
+        "         PROCORE NETWORK\r\n"
         "          SERVER ACCESS\r\n"
         "================================\r\n"
         " STATUS: CONNECTED\r\n"
@@ -352,7 +440,8 @@ def get_main_menu():
         " [1] Server Information\r\n"
         " [2] Connection Status\r\n"
         " [3] Process Manager\r\n"
-        " [4] Help\r\n"
+        " [4] Settings\r\n"
+        " [5] Help\r\n"
         " [0] Disconnect\r\n"
         "================================\r\n"
     )
@@ -435,8 +524,13 @@ def handle_client(connection, address):
 
             elif choice == "4":
 
+                settings_menu(connection)
+                continue
+
+            elif choice == "5":
+
                 response = (
-                    "PANCAKE NETWORK HELP\r\n"
+                    "PROCORE HELP\r\n"
                     "--------------------\r\n"
                     "Select a menu number and press Enter.\r\n"
                     "Use Process Manager to manage applications.\r\n"
@@ -490,7 +584,7 @@ def main():
     server.bind((HOST, PORT))
     server.listen(5)
 
-    print("Pancake Network is active")
+    print("ProCore Network is active")
     print(f"Hosting on {HOST}:{PORT}")
     print(f"Maximum clients: {MAX_CLIENTS}")
 
@@ -537,7 +631,7 @@ def main():
 
     except KeyboardInterrupt:
 
-        print("\nShutting down Pancake Network...")
+        print("\nShutting down ProCore...")
 
     finally:
 
