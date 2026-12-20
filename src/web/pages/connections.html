@@ -13,24 +13,66 @@
 </head>
 <body>
 
-    <header>
-        <h1>Connection Status</h1>
-        <p>Pancake Network - ServerAccess</p>
-    </header>
+    <div class="dashboard-layout">
 
-    <main>
-        <h2>Network Overview</h2>
+        <aside class="sidebar">
 
-        <section>
-            <p>TCP Port: 4000</p>
-            <p>HTTPS Port: 8443</p>
-            <p>Connected Clients: Awaiting backend</p>
-            <p>Network Status: Not connected</p>
-            <p>This is all fake for now cause I'm lazy :3</p>
-        </section>
+            <div class="sidebar-header">
+                <h1>ProCore</h1>
+                <p>Server Management</p>
+            </div>
 
-        <a href="../index.html">Back to Dashboard</a>
-    </main>
+            <nav>
+
+                <a href="../index.html">
+                    Dashboard
+                </a>
+
+                <a href="information.html">
+                    Server Information
+                </a>
+
+                <a href="connections.html" class="active">
+                    Connection Status
+                </a>
+
+                <a href="processes.html">
+                    Process Manager
+                </a>
+
+                <a href="help.html">
+                    Help
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>ProCore Server</p>
+            </div>
+
+        </aside>
+
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+                <h2>Connection Status</h2>
+                <p>Monitor your ProCore network connections.</p>
+            </header>
+
+            <section class="dashboard-overview">
+
+                <h3>Network Overview</h3>
+
+                <p>TCP Port: 4000</p>
+                <p>HTTPS Port: 8443</p>
+                <p>Connected Clients: Awaiting backend</p>
+                <p>Network Status: Not connected</p>
+
+            </section>
+
+        </main>
+
+    </div>
 
 </body>
 </html>

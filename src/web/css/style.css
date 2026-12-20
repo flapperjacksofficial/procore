@@ -94,6 +94,140 @@ body {
     font-family: "Inter", Arial, sans-serif;
 }
 
+/* DASHBOARD LAYOUT */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background-color: #201e29;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 25px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header h1 {
+    margin: 0;
+    font-size: 25px;
+    color: var(--text);
+}
+
+.sidebar-header p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 12px;
+    gap: 6px;
+}
+
+.sidebar nav a {
+    min-width: 0;
+    padding: 13px 15px;
+    text-align: left;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MAIN CONTENT */
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.dashboard-header {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 20px;
+    text-align: left;
+}
+
+.dashboard-header h2 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.dashboard-header p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* OVERVIEW */
+
+.dashboard-overview {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.dashboard-overview h3 {
+    margin-top: 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: auto;
+        min-width: 0;
+    }
+
+    .sidebar nav {
+        padding: 10px;
+    }
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+}
+
 /* Console popup */
 
 .console-modal {
@@ -123,7 +257,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 16px 20px;
-    background: #322020;
+    background: #222032;
     border-bottom: 1px solid #36344a;
 }
 
@@ -152,6 +286,8 @@ body {
     font-family: monospace;
     font-size: 14px;
     white-space: pre-wrap;
+    text-align: left;
+    line-height: 1.4;
 }
 
 #console-form {

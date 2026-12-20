@@ -187,6 +187,71 @@ def api_stop_process(process_id):
         "status": status
     })
 
+@app.route("/api/processes/<process_id>/console", methods=["GET"])
+@login_required
+def api_process_console(process_id):
+
+    known_processes = {
+        process["id"]
+        for process in process_manager.get_process_list()
+    }
+
+    if process_id not in known_processes:
+        return jsonify({"error": "Process not found"}), 404
+
+    last_seen = request.args.get("last_seen", default=0, type=int)
+
+    if last_seen < 0:
+        return jsonify({"error": "Invalid output sequence"}), 400
+
+    output, latest_sequence = process_manager.get_process_output(
+        process_id,
+        last_seen
+    )
+
+    return jsonify({
+        "output": output,
+        "last_seen": latest_sequence,
+        "status": process_manager.get_process_status(process_id)
+    })
+
+@app.route("/api/processes/<process_id>/console", methods=["POST"])
+@login_required
+def api_process_console_input(process_id):
+
+    known_processes = {
+        process["id"]
+        for process in process_manager.get_process_list()
+    }
+
+    if process_id not in known_processes:
+        return jsonify({"error": "Process not found"}), 404
+
+    data = request.get_json(silent=True)
+
+    if not data or not isinstance(data.get("command"), str):
+        return jsonify({"error": "Invalid command data"}), 400
+
+    command = data["command"]
+
+    if not command.strip():
+        return jsonify({"error": "Command cannot be empty"}), 400
+
+    if len(command) > 1000:
+        return jsonify({"error": "Command is too long"}), 400
+
+    result = process_manager.send_process_input(
+        process_id,
+        command + "\n"
+    )
+
+    if result != "Input sent.":
+        return jsonify({"error": result}), 409
+
+    return jsonify({
+        "message": result
+    })
+
 
 if __name__ == "__main__":
 
@@ -197,7 +262,7 @@ if __name__ == "__main__":
 
     tcp_thread.start()
 
-    print("Pancake Network TCP server starting...")
+    print("ProCore TCP server starting...")
     print("Thou webserver is runnin on port 8080!")
 
     app.run(

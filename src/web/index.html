@@ -13,33 +13,67 @@
     <script src="js/main.js" defer></script>
 </head>
 
+
 <body>
 
-    <header>
-        <h1>Procore</h1>
-        <p>Dashboard</p>
-    </header>
+    <div class="dashboard-layout">
 
-    <main>
-        <h2>Dashboard</h2>
+        <aside class="sidebar">
 
-        <nav>
-            <a href="pages/information.html">
-                Server information
-            </a>
-            <a href="pages/connections.html">
-                Connection Status
-            </a>
+            <div class="sidebar-header">
+                <h1>ProCore</h1>
+                <p>Server Management</p>
+            </div>
 
-            <a href="pages/processes.html">
-                Process Manager
-            </a>
-             
-            <a href="pages/help.html">
-                Help
-            </a>
-        </nav>
-    </main>
+            <nav>
+
+                <a href="index.html" class="active">
+                    Dashboard
+                </a>
+
+                <a href="pages/information.html">
+                    Server Information
+                </a>
+
+                <a href="pages/connections.html">
+                    Connection Status
+                </a>
+
+                <a href="pages/processes.html">
+                    Process Manager
+                </a>
+
+                <a href="pages/help.html">
+                    Help
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>ProCore Server</p>
+            </div>
+
+        </aside>
+
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+                <h2>Dashboard</h2>
+                <p>Welcome to ProCore.</p>
+            </header>
+
+            <section class="dashboard-overview">
+
+                <h3>Server Overview</h3>
+
+                <p>Server information will appear here.</p>
+
+            </section>
+
+        </main>
+
+    </div>
+
 </body>
 </html>
 

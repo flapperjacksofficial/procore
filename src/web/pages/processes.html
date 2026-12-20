@@ -18,96 +18,141 @@
 
 <body>
 
-    <header>
-        <h1>Process Manager</h1>
-        <p>Procore</p>
-    </header>
+    <div class="dashboard-layout">
 
-    <main>
+        <aside class="sidebar">
 
-        <h2>Registered Processes</h2>
-
-        <section id="process-list">
-            <p>Loading registered processes...</p>
-        </section>
-
-        <template id="process-card-template">
-
-            <article class="process-card">
-
-                <div class="process-header">
-
-                    <div>
-                        <h3 class="process-name">Process Name</h3>
-                        <p class="process-id">Process ID</p>
-                    </div>
-
-                    <span class="process-status">STOPPED</span>
-
-                </div>
-
-                <p class="process-description">
-                    Process description
-                </p>
-
-                <div class="process-controls">
-
-                    <button type="button" data-action="start">
-                        Start
-                    </button>
-
-                    <button type="button" data-action="stop">
-                        Stop
-                    </button>
-
-                    <button type="button" data-action="console">
-                        View Console
-                    </button>
-
-                </div>
-
-            </article>
-
-        </template>
-        <div id="console-modal" class="console-modal">
-
-    <div class="console-window">
-
-        <div class="console-header">
-            <div>
-                <h3 id="console-title">Process Console</h3>
-                <p id="console-process-id">Waiting for process...</p>
+            <div class="sidebar-header">
+                <h1>ProCore</h1>
+                <p>Server Management</p>
             </div>
 
-            <button type="button" id="close-console">
-                ×
-            </button>
-        </div>
+            <nav>
 
-        <div id="console-output" class="console-output">
-            <p>Welcome to Pancake Network Console.</p>
-            <p>Waiting for process output...</p>
-        </div>
+                <a href="../index.html">
+                    Dashboard
+                </a>
 
-        <form id="console-form">
-            <span>root@pancake:~$</span>
+                <a href="information.html">
+                    Server Information
+                </a>
 
-            <input
-                type="text"
-                id="console-input"
-                placeholder="Enter command..."
-                autocomplete="off"
-            >
+                <a href="connections.html">
+                    Connection Status
+                </a>
 
-            <button type="submit">Send</button>
-        </form>
+                <a href="processes.html" class="active">
+                    Process Manager
+                </a>
+
+                <a href="help.html">
+                    Help
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>ProCore Server</p>
+            </div>
+
+        </aside>
+
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+                <h2>Process Manager</h2>
+                <p>Manage your registered ProCore processes.</p>
+            </header>
+
+            <section class="dashboard-overview">
+
+                <h3>Registered Processes</h3>
+
+                <section id="process-list">
+                    <p>Loading registered processes...</p>
+                </section>
+
+            </section>
+
+            <template id="process-card-template">
+
+                <article class="process-card">
+
+                    <div class="process-header">
+
+                        <div>
+                            <h3 class="process-name">Process Name</h3>
+                            <p class="process-id">Process ID</p>
+                        </div>
+
+                        <span class="process-status">STOPPED</span>
+
+                    </div>
+
+                    <p class="process-description">
+                        Process description
+                    </p>
+
+                    <div class="process-controls">
+
+                        <button type="button" data-action="start">
+                            Start
+                        </button>
+
+                        <button type="button" data-action="stop">
+                            Stop
+                        </button>
+
+                        <button type="button" data-action="console">
+                            View Console
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </template>
+
+            <div id="console-modal" class="console-modal">
+
+                <div class="console-window">
+
+                    <div class="console-header">
+                        <div>
+                            <h3 id="console-title">Process Console</h3>
+                            <p id="console-process-id">Waiting for process...</p>
+                        </div>
+
+                        <button type="button" id="close-console">
+                            ×
+                        </button>
+                    </div>
+
+                    <div id="console-output" class="console-output">
+                        <p>Welcome to Pancake Network Console.</p>
+                        <p>Waiting for process output...</p>
+                    </div>
+
+                    <form id="console-form">
+                        <span>root@pancake:~$</span>
+
+                        <input
+                            type="text"
+                            id="console-input"
+                            placeholder="Enter command..."
+                            autocomplete="off"
+                        >
+
+                        <button type="submit">Send</button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </main>
 
     </div>
 
-</div>
-        <a href="../index.html">Back to Dashboard</a>
-
-    </main>
-
-</body>
+</body> 
 </html>

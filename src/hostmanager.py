@@ -549,7 +549,19 @@ def handle_client(connection, address):
             show_screen(connection, response)
 
             time.sleep(2)
+    except socket.timeout:
 
+        print(
+            f"Client timed out due to inactivity: {address[0]}"
+        )
+
+        try:
+            connection.sendall(
+                b"\r\nDisconnected: 10 minutes of inactivity.\r\n"
+            )
+        except OSError:
+            pass
+        
     except (ConnectionResetError, OSError) as error:
 
         print(
