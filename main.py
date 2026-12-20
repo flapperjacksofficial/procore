@@ -7,12 +7,28 @@ import secrets
 import getpass
 import urllib.request
 import urllib.error
+import tempfile
+import os
+import shutil
+import zipfile
+import time
+import subprocess
+import stat
+import re
+from urllib.parse import urlparse
 
 BASE_DIR = Path(__file__).resolve().parent
 SRC_DIR = BASE_DIR / "src"
 LOCAL_DATA = BASE_DIR / "local_data.json"
 
+UPDATE_URL = "https://raw.githubusercontent.com/flapperjacksofficial/procore/main/updatedata.json"
+
+MAX_DOWNLOAD_SIZE = 250 * 1024 * 1024
+MAX_EXTRACT_SIZE = 500 * 1024 * 1024
+
+
 def get_current_version():
+
     version_file = BASE_DIR / "updatedata.json"
 
     try:
@@ -29,11 +45,21 @@ def get_current_version():
     except (OSError, json.JSONDecodeError, ValueError):
         print("ERROR: Could not determine the installed ProCore version.")
         sys.exit(1)
-        
-UPDATE_URL = "https://raw.githubusercontent.com/flapperjacksofficial/procore/main/updatedata.json"
+
+
+def parse_version(version):
+
+    if not isinstance(version, str):
+        raise ValueError("Invalid version.")
+
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("Invalid version format.")
+
+    return tuple(map(int, version.split(".")))
 
 
 def hash_password(password, salt=None):
+
     if salt is None:
         salt = secrets.token_bytes(16)
 
@@ -51,6 +77,7 @@ def hash_password(password, salt=None):
 
 
 def verify_password(password, saved_data):
+
     salt = bytes.fromhex(saved_data["salt"])
     expected_hash = saved_data["hash"]
 
@@ -65,14 +92,18 @@ def verify_password(password, saved_data):
 
 
 def ask_password(name):
+
     while True:
+
         password = getpass.getpass(f"{name}: ")
 
         if not password:
             print("Password cannot be empty.")
             continue
 
-        confirmation = getpass.getpass(f"Please retype your {name}: ")
+        confirmation = getpass.getpass(
+            f"Please retype your {name}: "
+        )
 
         if password != confirmation:
             print("Passwords do not match. Try again.")
@@ -90,30 +121,37 @@ def check_for_updates():
         )
 
         with urllib.request.urlopen(request, timeout=5) as response:
-            update_data = json.loads(response.read().decode("utf-8"))
+            update_data = json.loads(
+                response.read().decode("utf-8")
+            )
 
         if update_data.get("product") != "ProCore":
             print("Update check failed: Invalid product.")
-            return
+            return None
 
+        current_version = get_current_version()
         latest_version = update_data.get("version")
 
-        if not latest_version:
-            print("Update check failed: Missing version.")
-            return
+        current = parse_version(current_version)
+        latest = parse_version(latest_version)
 
-        current = tuple(map(int, CURRENT_VERSION.split(".")))
-        latest = tuple(map(int, latest_version.split(".")))
-
-        if latest > current:
-            print()
-            print("A ProCore update is available!")
-            print(f"Current version: {CURRENT_VERSION}")
-            print(f"Latest version: {latest_version}")
-            print()
-
-        else:
+        if latest <= current:
             print("ProCore is up to date.")
+            return None
+
+        print()
+        print("A ProCore update is available!")
+        print(f"Current version: {current_version}")
+        print(f"Latest version: {latest_version}")
+        print()
+
+        answer = input("Would you like to install this update? (y/n): ")
+
+        if answer.lower() != "y":
+            print("Update skipped.")
+            return None
+
+        return update_data
 
     except (urllib.error.URLError, TimeoutError, OSError):
         print("Update check skipped: No network connection.")
@@ -121,10 +159,365 @@ def check_for_updates():
     except (ValueError, json.JSONDecodeError):
         print("Update check failed: Invalid update information.")
 
+    return None
+
+
+def download_update(update_data):
+
+    download_url = update_data.get("download_url")
+    expected_hash = update_data.get("sha256")
+
+    parsed_url = urlparse(download_url or "")
+
+    if (
+        parsed_url.scheme != "https"
+        or parsed_url.hostname != "github.com"
+        or parsed_url.path != (
+            f"/flapperjacksofficial/procore/releases/download/"
+            f"v{update_data.get('version')}/"
+            f"ProCore-{update_data.get('version')}.zip"
+        )
+    ):
+        raise ValueError("Invalid update download URL.")
+
+    if not isinstance(expected_hash, str) or not re.fullmatch(
+        r"[a-fA-F0-9]{64}", expected_hash
+    ):
+        raise ValueError("Invalid update checksum.")
+
+    print("Downloading ProCore update...")
+
+    temporary_file = tempfile.NamedTemporaryFile(
+        delete=False,
+        suffix=".zip"
+    )
+
+    zip_path = Path(temporary_file.name)
+    temporary_file.close()
+
+    try:
+
+        request = urllib.request.Request(
+            download_url,
+            headers={"User-Agent": "ProCore-Updater"}
+        )
+
+        total_size = 0
+        digest = hashlib.sha256()
+
+        with urllib.request.urlopen(request, timeout=30) as response:
+
+            with open(zip_path, "wb") as file:
+
+                while True:
+
+                    chunk = response.read(1024 * 1024)
+
+                    if not chunk:
+                        break
+
+                    total_size += len(chunk)
+
+                    if total_size > MAX_DOWNLOAD_SIZE:
+                        raise ValueError("Update download is too large.")
+
+                    digest.update(chunk)
+                    file.write(chunk)
+
+        actual_hash = digest.hexdigest()
+
+        if not secrets.compare_digest(
+            actual_hash.lower(),
+            expected_hash.lower()
+        ):
+            raise ValueError("Update checksum verification failed.")
+
+        print("Update verified successfully.")
+
+        return zip_path
+
+    except Exception:
+        zip_path.unlink(missing_ok=True)
+        raise
+
+
+def install_update(zip_path, parent_pid):
+
+    backup_dir = (
+        BASE_DIR / ".procore_backups" /
+        (time.strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}")
+    )
+
+    staging_dir = Path(
+        tempfile.mkdtemp(prefix="procore_staging_")
+    )
+
+    protected_files = {
+        "local_data.json",
+        "processes/process.json"
+    }
+
+    installed = []
+    parent_closed = False
+    installation_started = False
+    restart_allowed = True
+
+    try:
+
+        print("Waiting for ProCore to close...")
+
+        parent_pid = int(parent_pid)
+
+        for _ in range(60):
+
+            try:
+                os.kill(parent_pid, 0)
+                time.sleep(0.5)
+
+            except ProcessLookupError:
+                parent_closed = True
+                break
+
+            except PermissionError:
+                time.sleep(0.5)
+
+        if not parent_closed:
+            raise RuntimeError("ProCore did not close in time.")
+
+        print("Preparing update...")
+
+        with zipfile.ZipFile(zip_path, "r") as archive:
+
+            members = archive.infolist()
+            total_size = 0
+            seen_paths = set()
+
+            package_files = {
+                member.filename
+                for member in members
+                if not member.is_dir()
+            }
+
+            required_files = {
+                "main.py",
+                "updatedata.json"
+            }
+
+            if not required_files.issubset(package_files):
+                raise ValueError(
+                    "Update package is missing required files."
+                )
+
+            for member in members:
+
+                filename = member.filename
+
+                if (
+                    not filename
+                    or filename.startswith("/")
+                    or "\\" in filename
+                    or "\x00" in filename
+                ):
+                    raise ValueError("Invalid package path.")
+
+                relative_path = Path(filename)
+
+                if (
+                    relative_path.is_absolute()
+                    or ".." in relative_path.parts
+                    or ":" in filename
+                ):
+                    raise ValueError("Unsafe path detected.")
+
+                if member.is_dir():
+                    continue
+
+                mode = member.external_attr >> 16
+
+                if stat.S_ISLNK(mode):
+                    raise ValueError(
+                        "Symbolic links are not allowed."
+                    )
+
+                relative_name = relative_path.as_posix()
+
+                if relative_name in seen_paths:
+                    raise ValueError(
+                        "Duplicate file in update package."
+                    )
+
+                seen_paths.add(relative_name)
+
+                total_size += member.file_size
+
+                if total_size > MAX_EXTRACT_SIZE:
+                    raise ValueError("Update package is too large.")
+
+                destination = (
+                    staging_dir / relative_path
+                ).resolve()
+
+                if not destination.is_relative_to(
+                    staging_dir.resolve()
+                ):
+                    raise ValueError("Unsafe extraction path.")
+
+                destination.parent.mkdir(
+                    parents=True,
+                    exist_ok=True
+                )
+
+                with archive.open(member) as source:
+                    with open(destination, "wb") as target:
+                        shutil.copyfileobj(source, target)
+
+        print("Creating backup...")
+
+        backup_dir.mkdir(parents=True, exist_ok=True)
+
+        staged_files = [
+            path for path in staging_dir.rglob("*")
+            if path.is_file()
+        ]
+
+        for staged_file in staged_files:
+
+            relative_path = staged_file.relative_to(staging_dir)
+            relative_name = relative_path.as_posix()
+
+            if relative_name in protected_files:
+                continue
+
+            destination = BASE_DIR / relative_path
+
+            if destination.exists():
+
+                if not destination.is_file():
+                    raise RuntimeError(
+                        f"Cannot replace directory: {relative_name}"
+                    )
+
+                backup_path = backup_dir / relative_path
+
+                backup_path.parent.mkdir(
+                    parents=True,
+                    exist_ok=True
+                )
+
+                shutil.copy2(destination, backup_path)
+
+        print("Installing update...")
+
+        installation_started = True
+
+        for staged_file in staged_files:
+
+            relative_path = staged_file.relative_to(staging_dir)
+            relative_name = relative_path.as_posix()
+
+            if relative_name in protected_files:
+                continue
+
+            destination = BASE_DIR / relative_path
+
+            destination.parent.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+            installed.append(relative_path)
+
+            shutil.copy2(staged_file, destination)
+
+        print("Update installed successfully!")
+
+    except Exception as error:
+
+        print(f"Installation failed: {error}")
+
+        if installation_started:
+
+            print("Restoring previous installation...")
+
+            for relative_path in reversed(installed):
+
+                destination = BASE_DIR / relative_path
+                backup_path = backup_dir / relative_path
+
+                try:
+
+                    if backup_path.exists():
+                        shutil.copy2(backup_path, destination)
+
+                    else:
+                        destination.unlink(missing_ok=True)
+
+                except OSError as rollback_error:
+
+                    restart_allowed = False
+
+                    print(
+                        f"ROLLBACK ERROR: {relative_path}: "
+                        f"{rollback_error}"
+                    )
+
+            if restart_allowed:
+                print("Previous installation restored.")
+            else:
+                print(
+                    "Rollback was incomplete. "
+                    "Manual recovery is required."
+                )
+
+    finally:
+
+        shutil.rmtree(staging_dir, ignore_errors=True)
+        Path(zip_path).unlink(missing_ok=True)
+
+    if not parent_closed:
+        print("Installer stopped because ProCore did not close.")
+        sys.exit(1)
+
+    if not restart_allowed:
+        print("ProCore will not restart because recovery was incomplete.")
+        sys.exit(1)
+
+    print("Restarting ProCore...")
+
+    subprocess.Popen(
+        [sys.executable, str(BASE_DIR / "main.py")],
+        cwd=str(BASE_DIR),
+        start_new_session=True
+    )
+
+    sys.exit(0)
+
+
+def start_update_installer(zip_path):
+
+    installer = subprocess.Popen(
+        [
+            sys.executable,
+            str(BASE_DIR / "main.py"),
+            "--install-update",
+            str(zip_path),
+            str(os.getpid())
+        ],
+        cwd=str(BASE_DIR),
+        start_new_session=True
+    )
+
+    print("Starting ProCore installer...")
+
+    sys.exit(0)
+
 
 def setup():
+
     if LOCAL_DATA.exists():
+
         try:
+
             with open(LOCAL_DATA, "r") as file:
                 data = json.load(file)
 
@@ -141,6 +534,7 @@ def setup():
                     changed = True
 
                 if changed:
+
                     temporary_file = LOCAL_DATA.with_suffix(".tmp")
 
                     with open(temporary_file, "w") as file:
@@ -160,7 +554,9 @@ def setup():
     print()
 
     dashboard_password = ask_password("Web Dashboard password")
+
     print()
+
     command_password = ask_password("Command line password")
 
     data = {
@@ -180,18 +576,35 @@ def setup():
 
     print()
     print("You're all set!")
-    print("Any new configurations added to this program will be changeable via the settings menu.")
+    print(
+        "Any new configurations added to this program "
+        "will be changeable via the settings menu."
+    )
     print()
 
     return data
 
 
 def main():
+
     settings = setup()
 
     if settings.get("automatic_updates", True):
+
         print("Checking for ProCore updates...")
-        check_for_updates()
+
+        update_data = check_for_updates()
+
+        if update_data:
+
+            try:
+                zip_path = download_update(update_data)
+                start_update_installer(zip_path)
+
+            except Exception as error:
+                print(f"Update failed: {error}")
+                print("Continuing with the installed version.")
+
     else:
         print("Automatic updates are disabled.")
 
@@ -223,4 +636,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+
+    if len(sys.argv) == 4 and sys.argv[1] == "--install-update":
+
+        install_update(
+            sys.argv[2],
+            sys.argv[3]
+        )
+
+    else:
+        main()
