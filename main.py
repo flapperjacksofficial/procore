@@ -12,7 +12,24 @@ BASE_DIR = Path(__file__).resolve().parent
 SRC_DIR = BASE_DIR / "src"
 LOCAL_DATA = BASE_DIR / "local_data.json"
 
-CURRENT_VERSION = "0.1.7"
+def get_current_version():
+    version_file = BASE_DIR / "updatedata.json"
+
+    try:
+        with open(version_file, "r") as file:
+            data = json.load(file)
+
+        version = data.get("version")
+
+        if not version:
+            raise ValueError("Missing version")
+
+        return version
+
+    except (OSError, json.JSONDecodeError, ValueError):
+        print("ERROR: Could not determine the installed ProCore version.")
+        sys.exit(1)
+        
 UPDATE_URL = "https://raw.githubusercontent.com/flapperjacksofficial/procore/main/updatedata.json"
 
 
