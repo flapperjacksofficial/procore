@@ -1,208 +1,130 @@
 # ProCore
 
-ProCore is a Python-based server management application designed to help you manage processes, access server files, and monitor activity through a web-based dashboard.
+ProCore is a server management project designed to help you manage processes and access your server through a web-based dashboard.
+
+## Download ProCore
+
+**[DOWNLOAD THE PROCORE INSTALLER](https://github.com/flapperjacksofficial/procore/blob/main/procore-installer.py)**
+
+Download `procore-installer.py` and run it using Python. The installer will automatically download the latest version of ProCore from the repository.
+
+For installation instructions, continue reading below.
 
 ---
 
-# Usage
+## Usage
 
-Before installing ProCore, you will need Python installed on your computer.
+Acquire the installer from the [ProCore repository](https://github.com/flapperjacksofficial/procore) and run it using Python.
 
-ProCore currently requires **Python 3.9 or newer** because of features used in the source code. It is recommended that you install the latest Python 3 release supported by the project.
+ProCore recommends Python 3.9 or newer.
 
-## Installing Python
+### Installing Python
 
-### Windows
+Skip to the Program Installation section if you already have Python installed.
 
-1. Visit https://www.python.org/downloads/
-2. Select the Windows download.
-3. Open the downloaded installer.
-4. Follow the installation instructions.
-5. If using the traditional Windows installer, enable the option to add Python to PATH when available.
-6. Finish the installation.
+**Windows:**
 
-To check that Python installed correctly:
-
-1. Open Command Prompt.
-2. Type:
-
-   `py --version`
-
-3. Press Enter.
-
-You should see your installed Python version.
-
-Alternatively, you can install Python through Windows Package Manager using PowerShell:
+Open Command Prompt and paste:
 
 `winget install Python.Python.3.14`
 
-### macOS
+Alternatively, download Python directly from the official website:
 
-1. Visit https://www.python.org/downloads/
-2. Select the macOS download.
-3. Download the installer package.
-4. Open the downloaded `.pkg` file.
-5. Follow the installation instructions.
+https://www.python.org/downloads/
 
-Alternatively, if you have Homebrew installed, open Terminal and enter:
+After installation, verify that Python is working by running:
+
+`py --version`
+
+**macOS:**
+
+Download Python from the official website:
+
+https://www.python.org/downloads/
+
+Alternatively, if you have Homebrew installed, open Terminal and run:
 
 `brew install python`
 
-To check your installation, open Terminal and enter:
+Verify the installation:
 
 `python3 --version`
 
-### Linux
+**Linux:**
 
-Most Linux distributions either include Python or provide it through their package manager.
-
-Open your terminal and follow the instructions for your distribution.
-
-**Ubuntu / Debian:**
+For Ubuntu or Debian, open Terminal and run:
 
 `sudo apt update`
 
-`sudo apt install python3 python3-pip python3-venv`
+`sudo apt install python3 python3-pip`
 
-**Fedora:**
+For Fedora:
 
 `sudo dnf install python3 python3-pip`
 
-**Arch Linux:**
+For Arch Linux:
 
 `sudo pacman -S python python-pip`
 
-To verify your installation:
+Verify the installation:
 
 `python3 --version`
 
-If your distribution is not listed, consult its documentation for installing Python 3.
+### Program Installation
 
----
+1. Download `procore-installer.py` from the repository.
+2. Open Command Prompt or Terminal in the folder containing the installer.
+3. Run the installer.
 
-# Installing ProCore
+**Windows:**
 
-Acquire the latest installer from the ProCore REPO page.
+`py procore-installer.py`
 
-The installer is named:
+**macOS and Linux:**
 
-`procore-installer.py`
+`python3 procore-installer.py`
 
-Place the installer in the directory where you want ProCore installed.
+The installer will download the latest version of ProCore and place it in a folder named `procore` next to the installer.
 
-Open a terminal in that directory.
+The installer is designed to preserve existing user data when updating an installation.
 
-### Windows
+### Installing Dependencies
 
-1. Open the folder containing `procore-installer.py`.
-2. Click the address bar in File Explorer.
-3. Type `cmd` and press Enter.
-4. Enter:
+After installation, open a terminal inside the ProCore folder.
 
-   `py procore-installer.py`
-
-### macOS / Linux
-
-1. Open Terminal.
-2. Navigate to the directory containing the installer.
-3. Enter:
-
-   `python3 procore-installer.py`
-
-The installer will connect to GitHub, locate the latest commit on the repository's default branch, and download the project.
-
-ProCore will be installed into a folder named `procore` beside the installer.
-
-The installer preserves existing user data when updating an installation.
-
-It also creates an empty process registry if one does not already exist.
-
----
-
-# Starting ProCore
-
-After installation, open the newly created `procore` directory.
-
-Before launching ProCore, install its required Python packages.
-
-Open a terminal inside the ProCore directory and enter:
+Run:
 
 `python -m pip install -r requirements.txt`
 
-On macOS and Linux, you may need to use:
+On macOS or Linux, you may need to use:
 
 `python3 -m pip install -r requirements.txt`
 
-Once the dependencies have finished installing, launch the application using its main entry point:
+### Starting ProCore
 
-Windows:
+Open a terminal inside the ProCore folder and run:
+
+**Windows:**
 
 `py main.py`
 
-macOS / Linux:
+**macOS and Linux:**
 
 `python3 main.py`
 
-**Important:** The current process manager uses Unix-specific modules. Native Windows operation is not yet supported by the current implementation. Windows compatibility is still being developed.
-
 ---
 
-# Registering Processes
+## Process Management
 
-ProCore uses a JSON registry to determine which processes are available to the server manager.
+ProCore uses a process registry to keep track of registered processes.
 
 The registry is located at:
 
 `processes/process.json`
 
-All registered process files and their folders should be placed inside the `processes` directory.
+Each registered process needs an entry in the registry.
 
-### Directory structure
-
-A typical installation might look like this:
-
-```text
-ProCore/
-│
-├── main.py
-├── requirements.txt
-│
-├── processes/
-│   ├── process.json
-│   │
-│   ├── Minecraft/
-│   │   ├── server.py
-│   │   └── configuration/
-│   │
-│   └── Website/
-│       └── app.py
-│
-├── logs/
-│
-└── src/
-    ├── hostmanager.py
-    ├── process_manager.py
-    └── web/
-```
-
-You can create additional folders inside `processes` to organize your applications.
-
-### Editing process.json
-
-Open `processes/process.json` using a text editor.
-
-A new installation should contain an empty registry:
-
-```json
-{
-    "registry_version": 1,
-    "processes": {}
-}
-```
-
-To register a process, add an entry inside the `processes` object.
-
-For example:
+Example:
 
 ```json
 {
@@ -217,175 +139,93 @@ For example:
 }
 ```
 
-### Understanding the configuration
+### Registering a Process
 
-**Process ID**
+1. Open the `processes` folder.
+2. Create a folder for your process.
+3. Place the process files inside that folder.
+4. Add the process to `process.json`.
 
-`Minecraft-001`
-
-This is the unique identifier used by ProCore to manage the process.
-
-Each registered process should have its own unique ID.
-
-**Name**
-
-`Minecraft Server`
-
-This is the name displayed by the process manager and dashboard.
-
-**Entry Point**
-
-`Minecraft/server.py`
-
-This tells ProCore which Python file to execute.
-
-The path is relative to the `processes` directory, not the main ProCore directory.
-
-**Enabled**
-
-`true`
-
-Determines whether ProCore is allowed to start the process.
-
-Set this to `false` to disable a registered process without removing its configuration.
-
-### Adding another process
-
-For example, if you want to register a website application, create:
-
-`processes/Website/app.py`
-
-Then add another entry:
-
-```json
-"Website-001": {
-    "name": "Website Application",
-    "entry_point": "Website/app.py",
-    "enabled": true
-}
-```
-
-Make sure the new entry is separated from the previous one with a comma.
-
-Save the JSON file after making changes.
-
-### Process logs
-
-ProCore stores process logs in the root `logs` directory.
-
-Each process receives its own log file named after its process ID.
+The `entry_point` must point to the process's main Python file, relative to the `processes` folder.
 
 For example:
 
-`logs/Minecraft-001.log`
+```text
+ProCore/
+├── processes/
+│   ├── process.json
+│   └── Minecraft/
+│       ├── server.py
+│       └── server.properties
+├── logs/
+└── src/
+```
 
-These logs can help identify errors and monitor application activity.
+In this example, the entry point would be:
 
----
+`Minecraft/server.py`
 
-# Web Dashboard
+### Process Logs
 
-ProCore includes a web-based dashboard for managing registered processes.
+ProCore stores process logs inside the `logs` folder.
 
-The dashboard is intended to provide access to process information and controls without requiring you to manage everything directly from the terminal.
-
-Depending on the current server configuration, dashboard access is provided by the ProCore host manager.
-
-Start ProCore and use the dashboard address reported by the application.
-
-Available dashboard functionality includes:
-
-- Viewing registered processes.
-- Checking process status.
-- Starting processes.
-- Stopping processes.
-- Opening a process console.
-- Viewing live process output.
-- Sending input to a running process.
+Logs help you review process output and troubleshoot problems.
 
 ---
 
-# SFTP Access
+## Web Dashboard
 
-ProCore includes an SFTP management component that uses the operating system's OpenSSH functionality.
+ProCore includes a web-based dashboard for managing your server.
 
-SFTP provides a way to transfer and manage files remotely.
+The dashboard provides access to the available management features, including process management.
 
-The intended ProCore file organization places registered application files inside the `processes` directory.
-
-Use an SFTP client to connect using the server address, port, and authentication credentials configured for your server.
-
-**Note:** SFTP availability depends on the host operating system's SSH/SFTP configuration and the current ProCore implementation.
+Dashboard functionality depends on the ProCore server components being started correctly.
 
 ---
 
-# Updating ProCore
+## SFTP Access
 
-To update an existing installation:
+ProCore includes an SFTP management component that checks for the availability of the operating system's OpenSSH server.
 
-1. Acquire the latest `procore-installer.py`.
-2. Place it in the same directory as your existing ProCore installation.
-3. Run the installer again.
-4. Confirm that you want to continue.
+SFTP access depends on the SSH/SFTP service being installed and configured on the host machine.
 
-The installer downloads the latest commit from GitHub and updates the application files.
-
-Existing user data is preserved, including:
-
-- Process registrations.
-- Logs.
-- Transfers.
-- Certificates.
-- Local settings.
-
-The installer does not automatically install Python dependencies or launch ProCore after updating.
-
-If a new release changes its dependencies, run the requirements installation command again.
+You may need to enable or install OpenSSH through your operating system before using SFTP.
 
 ---
 
-# Helpful Tips
+## Updating ProCore
 
-- Always make a backup of `processes/process.json` before making major changes.
-- Make sure every process has a unique ID.
-- Check that your entry point exists before registering a process.
-- Keep your process folders organized.
-- Check the logs directory when troubleshooting application errors.
-- Avoid manually editing application files unless you understand the changes.
-- Keep your Python installation updated.
-- Never publish passwords, API tokens, or other private credentials in a public repository.
-- Make sure your registered applications are trusted before allowing ProCore to launch them.
+To update ProCore, download and run the latest `procore-installer.py` from the repository.
 
-### Troubleshooting
+The installer downloads the latest version of the project.
 
-**Python is not recognized**
+Existing user data is intended to be preserved, including:
 
-Python may not have been added to your PATH. Check your installation and restart your terminal.
+- `processes`
+- `logs`
+- `transfers`
+- `local_data.json`
+- `src/certificates`
+- `src/local_settings.py`
 
-**Process not found**
-
-Check that the process ID exists in `process.json`.
-
-**Entry point does not exist**
-
-Check that the file exists inside the `processes` directory and that its relative path is correct.
-
-**Process is disabled**
-
-Check the process configuration and make sure `"enabled"` is set to `true`.
-
-**Registry unavailable**
-
-Check that `processes/process.json` exists and contains valid JSON.
+Do not manually delete these folders or files if you want to preserve your existing configuration and data.
 
 ---
 
-# Legal
+## Helpful Tips
 
-ProCore is provided as software for server management and process administration.
+- Make sure Python is installed before running the installer.
+- Run commands from the correct ProCore directory.
+- Make sure your process entry points match the actual file locations.
+- Keep backups of your process files and configuration.
+- Check the logs folder when troubleshooting process problems.
 
-You are responsible for the applications you register, the files you host, and the security of your server.
+**Windows compatibility:** Some process-management functionality currently relies on Unix-specific Python modules. Native Windows support for those components may not be available yet.
 
-Do not use ProCore to host or distribute content that violates applicable laws or the rights of others.
+---
 
-Refer to the repository's license file for the applicable software licensing terms.
+## Legal
+
+ProCore is provided as a software project. You are responsible for how you configure and use it, including any processes, applications, or services you choose to run.
+
+Please review the repository's license for the applicable terms of use.
