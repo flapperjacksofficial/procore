@@ -11,6 +11,7 @@ import tty
 
 from collections import deque
 from pathlib import Path
+from src.environment_manager import EnvironmentManager
 
 
 
@@ -26,6 +27,7 @@ process_lock = threading.RLock()
 OUTPUT_BUFFER_SIZE = 1000
 
 running_processes = {}
+environment_manager = EnvironmentManager()
 
 
 def initialize_registry():
@@ -273,8 +275,19 @@ def start_process(process_id):
             struct.pack("HHHH", 30, 100, 0, 0)
         )
 
+        dependency_status = environment_manager.install_requirements(
+            process_id
+        )
+
+        python_path = environment_manager.get_python_path(process_id)
+
+        print(
+            f"[Process Manager] Dependencies for {process_id}: "
+            f"{dependency_status}"
+        )
+
         process = subprocess.Popen(
-            [sys.executable, "-u", str(entry_point)],
+            [str(python_path), "-u", str(entry_point)],
             cwd=entry_point.parent,
             stdin=slave_fd,
             stdout=slave_fd,
@@ -283,7 +296,12 @@ def start_process(process_id):
             close_fds=True
         )
 
-    except (OSError, ValueError) as error:
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        subprocess.TimeoutExpired
+        ) as error:
 
         if master_fd is not None:
             os.close(master_fd)
