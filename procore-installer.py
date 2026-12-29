@@ -27,6 +27,11 @@ PROTECTED_PATHS = {
     "src/local_settings.py"
 }
 
+# Kept when present, but ProCore cannot start without them.
+INSTALL_IF_MISSING = {
+    "src/local_settings.py"
+}
+
 IGNORED_NAMES = {
     ".git",
     "__pycache__",
@@ -50,6 +55,9 @@ def github_request(url):
 
 def is_protected(relative_path):
     path = relative_path.as_posix()
+
+    if path in INSTALL_IF_MISSING and not (INSTALL_DIR / path).exists():
+        return False
 
     for protected in PROTECTED_PATHS:
         if path == protected or path.startswith(protected + "/"):
