@@ -1,5 +1,7 @@
 {
     "version": "1.2.1",
     "channel": "beta",
-    "product": "ProCore"
+    "product": "ProCore",
+    "download_url": "https://github.com/flapperjacksofficial/procore/releases/download/v1.2.1/ProCore-1.2.1.zip",
+    "sha256": "848d4999965fa64d80dcb2a64292afa64ed28259f2a3b78dcf6e79d1cae29218"
 }
