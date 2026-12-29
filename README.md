@@ -1,128 +1,159 @@
 # ProCore
 
-ProCore is a server management project designed to help you manage processes and access your server through a web-based dashboard.
+> **Windows support is coming soon!** ProCore currently supports macOS and Linux. Native Windows support is in development.
 
-## Download ProCore
+ProCore is a server management platform designed to give you control over hosted processes, server connections, and file transfers through a centralized management system.
 
-**[DOWNLOAD THE PROCORE INSTALLER](https://github.com/flapperjacksofficial/procore/blob/main/procore-installer.py)**
+It combines a web dashboard, remote TCP management, isolated Python environments, SFTP integration, and automatic application updates.
 
-Download `procore-installer.py` and run it using Python. The installer will automatically download the latest version of ProCore from the repository.
-
-For installation instructions, continue reading below.
+**Current Version:** 1.2.0 (Beta)
 
 ---
 
-## Usage
+## Features
 
-Acquire the installer from the [ProCore repository](https://github.com/flapperjacksofficial/procore) and run it using Python.
+- **Web Dashboard:** Manage your server and hosted processes through a browser.
+- **Remote Server Access:** Connect to ProCore through its TCP server interface.
+- **Process Management:** Start, stop, and monitor registered applications.
+- **Live Process Console:** View process output and send commands remotely.
+- **Python Environments:** Each registered process can have its own virtual environment and dependencies.
+- **SFTP Integration:** Use your system's OpenSSH SFTP service for file transfers.
+- **Automatic Updates:** Check for, download, validate, and install new ProCore releases.
+- **Update Recovery:** Create backups and attempt rollback if an update fails.
+- **Local Configuration:** Keep passwords and personal settings separate from application files.
 
-ProCore recommends Python 3.9 or newer.
+---
 
-### Installing Python
+## Installation
 
-Skip to the Program Installation section if you already have Python installed.
+### Requirements
 
-**Windows:**
+- macOS or Linux
+- Python 3.9 or newer
+- Internet connection for installation and updates
 
-Open Command Prompt and paste:
+### 1. Download the installer
 
-`winget install Python.Python.3.14`
+Download `procore-installer.py` from the repository:
 
-Alternatively, download Python directly from the official website:
+https://github.com/flapperjacksofficial/procore/blob/main/procore-installer.py
 
-https://www.python.org/downloads/
+### 2. Run the installer
 
-After installation, verify that Python is working by running:
-
-`py --version`
-
-**macOS:**
-
-Download Python from the official website:
-
-https://www.python.org/downloads/
-
-Alternatively, if you have Homebrew installed, open Terminal and run:
-
-`brew install python`
-
-Verify the installation:
-
-`python3 --version`
-
-**Linux:**
-
-For Ubuntu or Debian, open Terminal and run:
-
-`sudo apt update`
-
-`sudo apt install python3 python3-pip`
-
-For Fedora:
-
-`sudo dnf install python3 python3-pip`
-
-For Arch Linux:
-
-`sudo pacman -S python python-pip`
-
-Verify the installation:
-
-`python3 --version`
-
-### Program Installation
-
-1. Download `procore-installer.py` from the repository.
-2. Open Command Prompt or Terminal in the folder containing the installer.
-3. Run the installer.
-
-**Windows:**
-
-`py procore-installer.py`
-
-**macOS and Linux:**
-
-`python3 procore-installer.py`
-
-The installer will download the latest version of ProCore and place it in a folder named `procore` next to the installer.
-
-The installer is designed to preserve existing user data when updating an installation.
-
-### Installing Dependencies
-
-After installation, open a terminal inside the ProCore folder.
+Open a terminal in the directory containing the installer.
 
 Run:
 
-`python -m pip install -r requirements.txt`
+```bash
+python3 procore-installer.py
+```
 
-On macOS or Linux, you may need to use:
+The installer will:
+1. Connect to the ProCore GitHub repository.
+2. Find the latest commit.
+3. Download the application.
+4. Install ProCore into a folder named `procore` next to the installer.
+5. Preserve existing user data when updating an existing installation.
 
-`python3 -m pip install -r requirements.txt`
+### 3. Install dependencies
 
-### Starting ProCore
+Enter the ProCore directory:
 
-Open a terminal inside the ProCore folder and run:
+```bash
+cd procore
+```
 
-**Windows:**
+Install the required Python packages:
 
-`py main.py`
+```bash
+python3 -m pip install -r requirements.txt
+```
 
-**macOS and Linux:**
+### 4. Start ProCore
 
-`python3 main.py`
+```bash
+python3 main.py
+```
+
+On the first launch, ProCore will ask you to configure:
+
+- Web Dashboard password
+- Command Line password
+
+These credentials are stored locally and are used for their respective management interfaces.
+
+---
+
+## Connecting to ProCore
+
+ProCore provides two primary management interfaces.
+
+### Web Dashboard
+
+The dashboard runs on port **8080**.
+
+Once ProCore is running, open a browser and navigate to:
+
+```text
+http://SERVER_IP:8080
+```
+
+Replace `SERVER_IP` with the IP address of the machine running ProCore.
+
+For example:
+
+```text
+http://192.168.0.100:8080
+```
+
+Log in using your Web Dashboard password.
+
+The dashboard provides access to process management and server information.
+
+### TCP Server Access
+
+ProCore also provides a remote terminal-based management interface.
+
+Default port:
+
+```text
+4000
+```
+
+To connect from another computer on the same network:
+
+```bash
+nc SERVER_IP 4000
+```
+
+Replace `SERVER_IP` with your ProCore server's IP address.
+
+After connecting:
+
+1. Enter your Command Line password.
+2. Wait for authentication.
+3. Select an option from the management menu.
+
+Available functionality includes server information, connection status, process management, and settings.
 
 ---
 
 ## Process Management
 
-ProCore uses a process registry to keep track of registered processes.
+ProCore uses a process registry to identify and manage hosted applications.
 
 The registry is located at:
 
-`processes/process.json`
+```text
+processes/process.json
+```
 
-Each registered process needs an entry in the registry.
+### Registering a Process
+
+1. Open the `processes` directory.
+2. Create a directory for your application.
+3. Place the application's files inside it.
+4. Add an entry to `process.json`.
 
 Example:
 
@@ -139,16 +170,9 @@ Example:
 }
 ```
 
-### Registering a Process
+The `entry_point` must be relative to the `processes` directory.
 
-1. Open the `processes` folder.
-2. Create a folder for your process.
-3. Place the process files inside that folder.
-4. Add the process to `process.json`.
-
-The `entry_point` must point to the process's main Python file, relative to the `processes` folder.
-
-For example:
+Example directory structure:
 
 ```text
 ProCore/
@@ -156,76 +180,206 @@ ProCore/
 │   ├── process.json
 │   └── Minecraft/
 │       ├── server.py
-│       └── server.properties
+│       └── requirements.txt
 ├── logs/
-└── src/
+├── transfers/
+├── src/
+├── main.py
+└── updatedata.json
 ```
 
-In this example, the entry point would be:
+### Python Environments
 
-`Minecraft/server.py`
+ProCore uses its Environment Manager to manage Python environments for registered processes.
+
+Each process can have its own environment:
+
+```text
+processes/
+└── Minecraft/
+    ├── server.py
+    ├── requirements.txt
+    └── .venv/
+```
+
+When an environment is created, ProCore can install dependencies from that process's `requirements.txt`.
+
+ProCore also hashes the requirements file to determine whether dependencies need to be installed again.
+
+This allows different hosted applications to maintain separate Python dependencies.
 
 ### Process Logs
 
-ProCore stores process logs inside the `logs` folder.
+Process output is stored in:
 
-Logs help you review process output and troubleshoot problems.
+```text
+logs/
+```
 
----
+Each process has its own log file.
 
-## Web Dashboard
-
-ProCore includes a web-based dashboard for managing your server.
-
-The dashboard provides access to the available management features, including process management.
-
-Dashboard functionality depends on the ProCore server components being started correctly.
+Logs can be used to review output and troubleshoot application problems.
 
 ---
 
-## SFTP Access
+## SFTP File Transfers
 
-ProCore includes an SFTP management component that checks for the availability of the operating system's OpenSSH server.
+ProCore includes an experimental SFTP integration through its SFTP Manager.
 
-SFTP access depends on the SSH/SFTP service being installed and configured on the host machine.
+<badge>Work in Progress</badge>
 
-You may need to enable or install OpenSSH through your operating system before using SFTP.
+**SFTP support is currently under development and may not function correctly on some operating systems, or may not function at all in certain environments.**
 
+The integration is intended to work with the host operating system's OpenSSH SFTP service rather than running a separate SFTP server inside ProCore.
+
+### Intended Connection Settings
+
+| Setting | Value |
+|---|---|
+| Protocol | SFTP |
+| Default port | 22 |
+| Host | ProCore server's IP address |
+| Username | Host operating system account |
+| Authentication | Host-configured SSH credentials |
+
+### Connecting
+
+If your operating system has a working OpenSSH SFTP service and ProCore's integration is functioning correctly, you can attempt a connection using a graphical SFTP client or terminal:
+
+```bash
+sftp -P 22 username@SERVER_IP
+```
+
+Replace `username` with your host operating system username and `SERVER_IP` with your server's IP address.
+
+### Important Limitations
+
+- OpenSSH server must be installed and configured separately.
+- Availability and compatibility may vary between operating systems.
+- Authentication and filesystem permissions are controlled by the host OS.
+- ProCore does not currently guarantee successful SFTP connections or transfers.
+- The integration is subject to change as development continues.
+
+SFTP should currently be considered an experimental feature rather than a production-ready component.
 ---
 
-## Updating ProCore
+## Automatic Updates
 
-To update ProCore, download and run the latest `procore-installer.py` from the repository.
+ProCore includes an automatic update system.
 
-The installer downloads the latest version of the project.
+When enabled, ProCore checks the published update metadata for a newer release.
 
-Existing user data is intended to be preserved, including:
+The update process includes:
 
-- `processes`
-- `logs`
-- `transfers`
+1. Checking the available version.
+2. Validating update metadata.
+3. Downloading the release package.
+4. Verifying its SHA-256 checksum.
+5. Validating the package contents.
+6. Staging the update.
+7. Creating a backup of existing application files.
+8. Installing and verifying the new files.
+9. Attempting rollback if installation fails.
+
+ProCore also supports disabling automatic updates through its settings menu.
+
+### User Data Preservation
+
+Updates are designed to preserve local data, including:
+
 - `local_data.json`
-- `src/certificates`
-- `src/local_settings.py`
+- `processes/`
+- `logs/`
+- `transfers/`
+- `src/certificates/`
 
-Do not manually delete these folders or files if you want to preserve your existing configuration and data.
-
----
-
-## Helpful Tips
-
-- Make sure Python is installed before running the installer.
-- Run commands from the correct ProCore directory.
-- Make sure your process entry points match the actual file locations.
-- Keep backups of your process files and configuration.
-- Check the logs folder when troubleshooting process problems.
-
-**Windows compatibility:** Some process-management functionality currently relies on Unix-specific Python modules. Native Windows support for those components may not be available yet.
+Keep backups of your configuration and hosted application files regardless of the update system.
 
 ---
 
-## Legal
+## Project Structure
 
-ProCore is provided as a software project. You are responsible for how you configure and use it, including any processes, applications, or services you choose to run.
+```text
+ProCore/
+├── main.py
+├── procore-installer.py
+├── gitpusher.py
+├── updatedata.json
+├── requirements.txt
+├── local_data.json
+│
+├── processes/
+│   └── process.json
+│
+├── logs/
+├── transfers/
+│
+└── src/
+    ├── environment_manager.py
+    ├── hostmanager.py
+    ├── local_settings.py
+    ├── process_manager.py
+    ├── SFTPManager.py
+    ├── webserver.py
+    └── web/
+```
 
-Please review the repository's license for the applicable terms of use.
+Some directories and configuration files are generated during installation or normal operation.
+
+---
+
+## Troubleshooting
+
+**ProCore will not start**
+
+- Check that Python is installed.
+- Install dependencies from `requirements.txt`.
+- Make sure you're running commands from the ProCore directory.
+- Review terminal output for errors.
+
+**Cannot access the Web Dashboard**
+
+- Confirm ProCore is running.
+- Check that you're using the correct server IP.
+- Confirm port 8080 is reachable.
+- Verify your Dashboard password.
+
+**Cannot connect through TCP**
+
+- Confirm ProCore is running.
+- Check port 4000.
+- Verify that you're using the Command Line password.
+
+**SFTP connection fails**
+
+- Confirm the host's OpenSSH server is running.
+- Check that port 22 is reachable.
+- Verify your operating system username and authentication credentials.
+- Check account permissions.
+
+**A hosted process will not start**
+
+- Check that the process is registered.
+- Verify its entry point.
+- Check its `requirements.txt`.
+- Review its log file.
+
+---
+
+## Development
+
+ProCore is actively developed.
+
+The project is designed to expand its server management capabilities over time, with additional functionality planned for future releases.
+
+Contributions, testing, and feedback are welcome.
+
+Repository:
+
+https://github.com/flapperjacksofficial/procore
+
+---
+
+## License
+
+ProCore is provided as a software project. Please review the repository's license for the applicable terms of use.
