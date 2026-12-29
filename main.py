@@ -6,8 +6,9 @@ import hashlib
 import secrets
 import getpass
 import urllib.request
-import urllib.error
+import urllib.error 
 import tempfile
+import filecmp
 import os
 import shutil
 import zipfile
@@ -110,6 +111,56 @@ def ask_password(name):
             continue
 
         return hash_password(password)
+    
+def validate_update_metadata(update_data):
+
+    if not isinstance(update_data, dict):
+        raise ValueError("Invalid update metadata.")
+
+    if update_data.get("product") != "ProCore":
+        raise ValueError("Invalid product.")
+
+    version = update_data.get("version")
+    parse_version(version)
+
+    download_url = update_data.get("download_url")
+    expected_hash = update_data.get("sha256")
+
+    if not isinstance(download_url, str):
+        raise ValueError("Invalid update download URL.")
+   
+    try:
+        parsed_url = urlparse(download_url)
+        parsed_port = parsed_url.port
+    except ValueError as error:
+        raise ValueError(
+            "Malformed update download URL."
+        ) from error
+
+    expected_path = (
+        f"/flapperjacksofficial/procore/releases/download/"
+        f"v{version}/ProCore-{version}.zip"
+    )
+
+    if (
+        parsed_url.scheme != "https"
+        or parsed_url.hostname != "github.com"
+        or parsed_url is not None
+        or parsed_url.username is not None
+        or parsed_url.password is not None
+        or parsed_url.path != expected_path
+        or parsed_url.query
+        or parsed_url.fragment
+    ):
+        raise ValueError("Invalid update download URL.")
+
+    if not isinstance(expected_hash, str) or not re.fullmatch(
+        r"[a-fA-F0-9]{64}", expected_hash
+    ):
+        raise ValueError("Invalid update checksum.")
+
+    return True
+
 
 
 def check_for_updates():
@@ -124,6 +175,8 @@ def check_for_updates():
             update_data = json.loads(
                 response.read().decode("utf-8")
             )
+
+        validate_update_metadata(update_data)
 
         if update_data.get("product") != "ProCore":
             print("Update check failed: Invalid product.")
@@ -166,17 +219,23 @@ def download_update(update_data):
 
     download_url = update_data.get("download_url")
     expected_hash = update_data.get("sha256")
-
-    parsed_url = urlparse(download_url or "")
+    if not isinstance(download_url, str):
+        raise ValueError("Invalid update download URL.")
+    parsed_url = urlparse(download_url)
 
     if (
-        parsed_url.scheme != "https"
-        or parsed_url.hostname != "github.com"
-        or parsed_url.path != (
-            f"/flapperjacksofficial/procore/releases/download/"
-            f"v{update_data.get('version')}/"
-            f"ProCore-{update_data.get('version')}.zip"
-        )
+    parsed_url.scheme != "https"
+    or parsed_url.hostname != "github.com"
+    or parsed_url.port is not None
+    or parsed_url.username is not None
+    or parsed_url.password is not None
+    or parsed_url.path != (
+        f"/flapperjacksofficial/procore/releases/download/"
+        f"v{update_data.get('version')}/"
+        f"ProCore-{update_data.get('version')}.zip"
+    )
+    or parsed_url.query
+    or parsed_url.fragment
     ):
         raise ValueError("Invalid update download URL.")
 
@@ -231,10 +290,52 @@ def download_update(update_data):
             expected_hash.lower()
         ):
             raise ValueError("Update checksum verification failed.")
+        print("Validating update package...")
+
+        
+        print("Validating update package...")
+
+        with zipfile.ZipFile(zip_path, "r") as archive:
+
+            if archive.testzip() is not None:
+                raise ValueError("Update ZIP is corrupted.")
+
+            package_files = {
+                member.filename
+                for member in archive.infolist()
+                if not member.is_dir()
+            }
+
+            required_files = {
+                "main.py",
+                "updatedata.json"
+            }
+
+            if not required_files.issubset(package_files):
+                raise ValueError(
+                    "Update package is missing required files."
+                )
+
+            package_data = json.loads(
+                archive.read("updatedata.json").decode("utf-8")
+            )
+            if not isinstance(package_data, dict):
+                raise ValueError("Update package metadata has to be a JSON file.")
+            if (
+                package_data.get("product") != "ProCore"
+                or package_data.get("version") != update_data.get("version")
+            ):
+                raise ValueError(
+                    "Update package version does not match release metadata."
+                )
+
+            parse_version(package_data.get("version"))
 
         print("Update verified successfully.")
 
         return zip_path
+
+        
 
     except Exception:
         zip_path.unlink(missing_ok=True)
@@ -424,10 +525,39 @@ def install_update(zip_path, parent_pid):
                 parents=True,
                 exist_ok=True
             )
-
             installed.append(relative_path)
-
             shutil.copy2(staged_file, destination)
+
+        print("Verifying installed version...")
+
+        staged_metadata = json.loads(
+            (staging_dir / "updatedata.json").read_text(
+                encoding="utf-8"
+            )
+        )
+
+        installed_metadata = json.loads(
+            (BASE_DIR / "updatedata.json").read_text(
+                encoding="utf-8"
+            )
+        )
+
+        expected_version = staged_metadata.get("version")
+
+        parse_version(expected_version)
+
+        if staged_metadata.get("product") != "ProCore":
+            raise ValueError("Invalid package product.")
+
+        if installed_metadata.get("version") != expected_version:
+            raise RuntimeError(
+                "Installed version does not match update package."
+            )
+
+        print(
+            f"Verified ProCore version {expected_version}."
+        )
+        
 
         print("Update installed successfully!")
 
@@ -448,7 +578,11 @@ def install_update(zip_path, parent_pid):
 
                     if backup_path.exists():
                         shutil.copy2(backup_path, destination)
-
+                        if not filecmp.cmp(backup_path, destination, shallow=False):
+                            raise OSError(
+                                f"Rollback verification failed: {relative_path}"
+                            )
+                        
                     else:
                         destination.unlink(missing_ok=True)
 
